@@ -157,7 +157,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   tar -czf ${CA_CERTS} etc/ssl/certs/ca-certificates.crt usr/share/doc/ca-certificates/copyright
   ``` 
 
-* Run created script
+* Run fetch_cacerts.sh script
   ```bash
   chmod +x fetch_cacerts.sh
   ./fetch_cacerts.sh
