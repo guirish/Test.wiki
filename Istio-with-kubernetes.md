@@ -25,6 +25,44 @@ cd $GOPATH
 git clone https://github.com/prometheus/busybox $GOPATH/src/github.com/prometheus/busybox
 cd $GOPATH/src/github.com/prometheus/busybox
 ```
+Modify Makefile
+```diff
+--- a/Makefile
++++ b/Makefile
+@@ -12,10 +12,10 @@
+ # limitations under the License.
+
+ REPOSITORY := quay.io/prometheus
+-NAME       := busybox
++NAME       := s390x/busybox
+ BRANCH     := $(shell git rev-parse --abbrev-ref HEAD)
+ SUFFIX     ?= -$(subst /,-,$(BRANCH))
+-VERSIONS   ?= uclibc glibc
++VERSIONS   ?= glibc
+
+ all: deps build
+```
+
+Modify glibc/Dockerfile
+```diff
+--- a/glibc/Dockerfile
++++ b/glibc/Dockerfile
+@@ -1,4 +1,4 @@
+-FROM        busybox:glibc
++FROM        s390x/busybox:glibc
+ MAINTAINER  The Prometheus Authors <prometheus-developers@googlegroups.com>
+```
+
+Modify glibc/Dockerfile.builder
+```diff
+--- a/glibc/Dockerfile.builder
++++ b/glibc/Dockerfile.builder
+@@ -1,4 +1,4 @@
+-FROM debian:jessie
++FROM s390x/ubuntu:16.04
+
+ RUN \
+```
 
 Update dependencies and build image locally
 ```
