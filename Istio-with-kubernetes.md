@@ -170,7 +170,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/mixer/cmd/mixs/linux_s390x_stripped/mixs .
   ```
 
-* Create and copy the content of Mixer Dockerfile locally
+* Create and update the content of Mixer Dockerfile
   ```
   FROM s390x/ubuntu:16.04
 
