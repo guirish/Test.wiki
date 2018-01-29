@@ -163,7 +163,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   ./fetch_cacerts.sh
   ```
 
-* Copy built mixs binary to said path
+* Copy built ca-certificates.tgz and mixs binary to mentioned path
   ```bash
   cp ca-certificates.tgz $GOPATH/istio/mixer/docker
   cd  $GOPATH/istio/mixer/docker
