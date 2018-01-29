@@ -94,7 +94,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 * Then build promethues/statsd_exporter image locally
   ```bash
   make docker
-  docker tag statsd-exporter:HEAD prom/statsd-exporter:latest
+  docker tag statsd-exporter:HEAD prom/statsd-exporter:0.4.0
   ```
 
 #### 2.2. Build Mixer
