@@ -155,11 +155,13 @@ tar -czf ${CA_CERTS} etc/ssl/certs/ca-certificates.crt usr/share/doc/ca-certific
 ``` 
 
 Run created script
+```
 chmod +x fetch_cacerts.sh
 ./fetch_cacerts.sh
-
+```
 Copy built mixs binary to said path
 ```
+cp ca-certificates.tgz $GOPATH/istio/mixture/docker
 cd  $GOPATH/istio/mixture/docker
 cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/mixer/cmd/mixs/linux_s390x_stripped/mixs .
 ```
