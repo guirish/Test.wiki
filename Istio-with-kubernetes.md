@@ -17,196 +17,202 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 
 ### 2. Build Istio component Images
 #### 2.1. Build prom/statsd-exporter
-Build quay.io/prometheus/s390x/busybox images which is referred while building prom/statsd-exporter
-```
-cd <source_root>
-export GOPATH=`pwd`
-cd $GOPATH
-git clone https://github.com/prometheus/busybox $GOPATH/src/github.com/prometheus/busybox
-cd $GOPATH/src/github.com/prometheus/busybox
-```
-Modify Makefile
-```diff
---- a/Makefile
-+++ b/Makefile
-@@ -12,10 +12,10 @@
- # limitations under the License.
+* Build `quay.io/prometheus/s390x/busybox` images which is referred while building prom/statsd-exporter
 
- REPOSITORY := quay.io/prometheus
--NAME       := busybox
-+NAME       := s390x/busybox
- BRANCH     := $(shell git rev-parse --abbrev-ref HEAD)
- SUFFIX     ?= -$(subst /,-,$(BRANCH))
--VERSIONS   ?= uclibc glibc
-+VERSIONS   ?= glibc
+  ```bash
+  cd /<source_root>/
+  export GOPATH=`pwd`
+  cd $GOPATH
+  git clone https://github.com/prometheus/busybox $GOPATH/src/github.com/prometheus/busybox
+  cd $GOPATH/src/github.com/prometheus/busybox
+  ```
 
- all: deps build
-```
+* Modify Makefile
+  ```diff
+  --- a/Makefile
+  +++ b/Makefile
+  @@ -12,10 +12,10 @@
+   # limitations under the License.
 
-Modify glibc/Dockerfile
-```diff
---- a/glibc/Dockerfile
-+++ b/glibc/Dockerfile
-@@ -1,4 +1,4 @@
--FROM        busybox:glibc
-+FROM        s390x/busybox:glibc
- MAINTAINER  The Prometheus Authors <prometheus-developers@googlegroups.com>
-```
+  REPOSITORY := quay.io/prometheus
+  -NAME       := busybox
+  +NAME       := s390x/busybox
+  BRANCH     := $(shell git rev-parse --abbrev-ref HEAD)
+  SUFFIX     ?= -$(subst /,-,$(BRANCH))
+  -VERSIONS   ?= uclibc glibc
+  +VERSIONS   ?= glibc
+  all: deps build
+  ```
 
-Modify glibc/Dockerfile.builder
-```diff
---- a/glibc/Dockerfile.builder
-+++ b/glibc/Dockerfile.builder
-@@ -1,4 +1,4 @@
--FROM debian:jessie
-+FROM s390x/ubuntu:16.04
+* Modify glibc/Dockerfile
+  ```diff
+  --- a/glibc/Dockerfile
+  +++ b/glibc/Dockerfile
+  @@ -1,4 +1,4 @@
+  -FROM        busybox:glibc
+  +FROM        s390x/busybox:glibc
+   MAINTAINER  The Prometheus Authors <prometheus-developers@googlegroups.com>
+  ```
 
- RUN \
-```
+* Modify glibc/Dockerfile.builder
+  ```diff
+  --- a/glibc/Dockerfile.builder
+  +++ b/glibc/Dockerfile.builder
+  @@ -1,4 +1,4 @@
+  -FROM debian:jessie
+  +FROM s390x/ubuntu:16.04
 
-Update dependencies and build image locally
-```
-make deps
-make build
-```
+   RUN \
+  ```
 
-Build promethues/statsd_exporter binaries
-```
-git clone https://github.com/prometheus/statsd_exporter $GOPATH/src/github.com/prometheus/statsd_exporter
-cd $GOPATH/src/github.com/prometheus/statsd_exporter
-git checkout v0.5.0
-go build
-```
+* Update dependencies and build image locally
+  ```
+  make deps
+  make build
+  ```
 
-Modify the Dockerfile with following content
-```diff
---- a/Dockerfile
-+++ b/Dockerfile
-@@ -1,4 +1,4 @@
--FROM        quay.io/prometheus/busybox:latest
-+FROM quay.io/prometheus/s390x/busybox:glibc-master
-MAINTAINER  The Prometheus Authors <prometheus-developers@googlegroups.com>
-```
+* Build promethues/statsd_exporter binaries
 
-Then build promethues/statsd_exporter image locally
-```
-make docker
-docker tag prom/statsd-exporter:v0.5.0 prom/statsd-exporter:latest
-```
+  ```bash
+  git clone https://github.com/prometheus/statsd_exporter $GOPATH/src/github.com/prometheus/statsd_exporter
+  cd $GOPATH/src/github.com/prometheus/statsd_exporter
+  git checkout v0.5.0
+  go build
+  ```
+
+* Modify the Dockerfile with following content
+  
+  ```diff
+  --- a/Dockerfile
+  +++ b/Dockerfile
+  @@ -1,4 +1,4 @@
+  -FROM        quay.io/prometheus/busybox:latest
+  +FROM quay.io/prometheus/s390x/busybox:glibc-master
+  MAINTAINER  The Prometheus Authors <prometheus-developers@googlegroups.com>
+  ```
+
+* Then build promethues/statsd_exporter image locally
+  ```bash
+  make docker
+  docker tag prom/statsd-exporter:v0.5.0 prom/statsd-exporter:latest
+  ```
 
 #### 2.2. Build Mixer
-Build the ca-certificates.tgz file
-```
-cd $GOPATH/istio/
-mkdir docker
-cd docker
-```
-Create file fetch_cacerts.sh with below content
-```
-#!/bin/bash
-WD=$(dirname $0)
-WD=$(cd $WD; pwd)
 
-set -o errexit
-set -o nounset
-set -o pipefail
+* Build the ca-certificates.tgz file
+  ```
+  cd $GOPATH/istio/
+  mkdir docker
+  cd docker
+  ```
 
-# based on the following 
-# https://github.com/GoogleCloudPlatform/distroless/blob/master/cacerts/extract.sh
+* Create file fetch_cacerts.sh with below content
+  ```bash
+  #!/bin/bash
+  WD=$(dirname $0)
+  WD=$(cd $WD; pwd)
 
-# https://packages.debian.org/buster/ca-certificates
-# Latest available ca certs as of 2017-12-14
-DEB_CACAERTS=http://ftp.de.debian.org/debian/pool/main/c/ca-certificates/ca-certificates_20170717_all.deb
-DEB=ca-certs.deb
+  set -o errexit 
+  set -o nounset
+  set -o pipefail
 
-DEB_DIR=$(mktemp -d)
+  # based on the following 
+  # https://github.com/GoogleCloudPlatform/distroless/blob/master/cacerts/extract.sh
 
-# outputs
-# These files are packaged 
-CA_CERTS=${WD}/ca-certificates.tgz
+  # https://packages.debian.org/buster/ca-certificates
+  # Latest available ca certs as of 2017-12-14
+  DEB_CACAERTS=http://ftp.de.debian.org/debian/pool/main/c/ca-certificates/ca-certificates_20170717_all.deb
+  DEB=ca-certs.deb
 
+  DEB_DIR=$(mktemp -d)
 
-function cleanup {
-  rm -rf "${DEB_DIR}"
-}
-
-trap cleanup exit
-
-cd ${DEB_DIR}
-curl -s ${DEB_CACAERTS} --output ${DEB}
+  # outputs
+  # These files are packaged 
+  CA_CERTS=${WD}/ca-certificates.tgz
 
 
-ar -x $DEB data.tar.xz
-tar -xf data.tar.xz ./usr/share/ca-certificates
-tar -xf data.tar.xz ./usr/share/doc/ca-certificates/copyright
+  function cleanup {
+    rm -rf "${DEB_DIR}"
+  }
 
-# Concat all the certs.
-CERT_FILE=./etc/ssl/certs/ca-certificates.crt
-mkdir -p $(dirname $CERT_FILE)
+  trap cleanup exit
 
-# concat all certs
-for cert in $(find usr/share/ca-certificates -type f | sort); do
-  cat $cert >> ${CERT_FILE}
-done
-
-tar -czf ${CA_CERTS} etc/ssl/certs/ca-certificates.crt usr/share/doc/ca-certificates/copyright
+  cd ${DEB_DIR}
+  curl -s ${DEB_CACAERTS} --output ${DEB}
 
 
+  ar -x $DEB data.tar.xz
+  tar -xf data.tar.xz ./usr/share/ca-certificates
+  tar -xf data.tar.xz ./usr/share/doc/ca-certificates/copyright
+
+  # Concat all the certs.
+  CERT_FILE=./etc/ssl/certs/ca-certificates.crt
+  mkdir -p $(dirname $CERT_FILE)
+
+  # concat all certs
+  for cert in $(find usr/share/ca-certificates -type f | sort); do
+    cat $cert >> ${CERT_FILE}
+  done
+
+  tar -czf ${CA_CERTS} etc/ssl/certs/ca-certificates.crt usr/share/doc/ca-certificates/copyright
 ``` 
 
-Run created script
-```
-chmod +x fetch_cacerts.sh
-./fetch_cacerts.sh
-```
-Copy built mixs binary to said path
-```
-cp ca-certificates.tgz $GOPATH/istio/mixer/docker
-cd  $GOPATH/istio/mixer/docker
-cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/mixer/cmd/mixs/linux_s390x_stripped/mixs .
-```
+* Run created script
+  ```bash
+  chmod +x fetch_cacerts.sh
+  ./fetch_cacerts.sh
+  ```
 
-Create and copy the content of Mixer Dockerfile locally
-```
-FROM s390x/ubuntu:16.04
+* Copy built mixs binary to said path
+  ```bash
+  cp ca-certificates.tgz $GOPATH/istio/mixer/docker
+  cd  $GOPATH/istio/mixer/docker
+  cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/mixer/cmd/mixs/linux_s390x_stripped/mixs .
+  ```
 
-# obtained from debian ca-certs deb using fetch_cacerts.sh
-ADD ca-certificates.tgz /
-ADD mixs /usr/local/bin/
+* Create and copy the content of Mixer Dockerfile locally
+  ```
+  FROM s390x/ubuntu:16.04
 
-ENTRYPOINT ["/usr/local/bin/mixs", "server"]
-CMD ["--configStoreURL=fs:///etc/opt/mixer/configroot","--configStoreURL=k8s://","--logtostderr","--v=2"]
-```
+  # obtained from debian ca-certs deb using fetch_cacerts.sh
+  ADD ca-certificates.tgz /
+  ADD mixs /usr/local/bin/
 
-Build the mixer image
-```
-docker build -t istio/mixer:0.4.0 .
-```
+  ENTRYPOINT ["/usr/local/bin/mixs", "server"]
+  CMD ["--configStoreURL=fs:///etc/opt/mixer/configroot","--configStoreURL=k8s://","--logtostderr","--v=2"]
+  ```
+
+* Build the mixer image
+  ```
+  docker build -t istio/mixer:0.4.0 .
+  ```
 
 #### 2.3. Build sidecar_initializer image
-copy sidecar-initializer binary to the pilot/docker folder
-```
-cd $GOPATH/istio/pilot/docker
-cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/sidecar-initializer/linux_s390x_stripped/sidecar-initializer .
+
+* Copy `sidecar-initializer` binary to the pilot/docker folder
+  ```bash
+  cd $GOPATH/istio/pilot/docker
+  cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/sidecar-initializer/linux_s390x_stripped/sidecar-initializer .
+  ```
+
+* Modify `Dockerfile.sidecar_initializer`
+  
+ Modify sidecar docker file with base image changes
+ ```diff
+ index ae6630c..af72556 100644
+  --- a/pilot/docker/Dockerfile.sidecar_initializer
+  +++ b/pilot/docker/Dockerfile.sidecar_initializer
+  @@ -1,3 +1,3 @@
+  -FROM scratch
+  +FROM s390x/ubuntu:16.04
+  ADD sidecar-initializer /usr/local/bin/
+  ENTRYPOINT ["/usr/local/bin/sidecar-initializer"]
 ```
 
-Modify Dockerfile.sidecar_initializer
-modify sidecar docker file with base image changes
-```diff
-index ae6630c..af72556 100644
---- a/pilot/docker/Dockerfile.sidecar_initializer
-+++ b/pilot/docker/Dockerfile.sidecar_initializer
-@@ -1,3 +1,3 @@
--FROM scratch
-+FROM s390x/ubuntu:16.04
-ADD sidecar-initializer /usr/local/bin/
-ENTRYPOINT ["/usr/local/bin/sidecar-initializer"]
-```
-
-Build sidecar_initializer image
-```
+* Build sidecar_initializer image
+  ```bash
 docker build -f Dockerfile.sidecar_initializer -t istio/sidecar_initializer:0.4.0 .
-```
+  ```
 
 #### 2.4. Build envoy_debug image
 copy envoy binary to pilot/docker folder
