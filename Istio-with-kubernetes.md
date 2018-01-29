@@ -207,7 +207,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   +FROM s390x/ubuntu:16.04
   ADD sidecar-initializer /usr/local/bin/
   ENTRYPOINT ["/usr/local/bin/sidecar-initializer"]
-```
+  ```
 
 * Build sidecar_initializer image
   ```bash
@@ -215,30 +215,32 @@ docker build -f Dockerfile.sidecar_initializer -t istio/sidecar_initializer:0.4.
   ```
 
 #### 2.4. Build envoy_debug image
-copy envoy binary to pilot/docker folder
-```
-cp  <envoy_bin_path>/envoy $GOPATH/istio/pilot/docker/
-```
-Create Dockerfile.envoy-debug file
-```
-touch Dockerfile.envoy-debug
-```
 
-Update Create Dockerfile.envoy-debug file
-```
-FROM s390x/ubuntu:16.04
+* Copy `envoy binary` to pilot/docker folder
+  ```bash
+  cp  /<envoy_bin_path>/envoy $GOPATH/istio/pilot/docker/
+  ```
+* Create Dockerfile.envoy-debug file
+  ```
+  touch Dockerfile.envoy-debug
+  ```
 
-ADD envoy /usr/local/bin/envoy
-```
+* Update Create Dockerfile.envoy-debug file
+  ```
+  FROM s390x/ubuntu:16.04
 
-Build envoy-debug image
-```
-docker build -f Dockerfile.envoy-debug -t istio/envoy-debug:0.4.0 .
-docker tag istio/proxy_debug:0.4.0 istio/proxy:0.4.0
-```
+  ADD envoy /usr/local/bin/envoy
+  ```
+
+* Build envoy-debug image
+  ```bash
+  docker build -f Dockerfile.envoy-debug -t istio/envoy-debug:0.4.0 .
+  docker tag istio/proxy_debug:0.4.0 istio/proxy:0.4.0 
+  ```
 
 #### 2.5 Build proxy_debug image
-Update base image in Dockerfile.proxy_debug
+
+* Update base image in Dockerfile.proxy_debug
 ```diff
 --- a/pilot/docker/Dockerfile.proxy_debug
 +++ b/pilot/docker/Dockerfile.proxy_debug
@@ -249,7 +251,7 @@ Update base image in Dockerfile.proxy_debug
  ADD pilot-agent /usr/local/bin/pilot-agent
 ```
 
-Copy pilot-agent binary to <GOPATH>/istio/pilot/docker
+* Copy `pilot-agent` binary to <GOPATH>/istio/pilot/docker
 ```
 cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/pilot-agent/linux_s390x_stripped/pilot-agent .
 ```
