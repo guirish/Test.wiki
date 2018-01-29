@@ -161,8 +161,8 @@ chmod +x fetch_cacerts.sh
 ```
 Copy built mixs binary to said path
 ```
-cp ca-certificates.tgz $GOPATH/istio/mixture/docker
-cd  $GOPATH/istio/mixture/docker
+cp ca-certificates.tgz $GOPATH/istio/mixer/docker
+cd  $GOPATH/istio/mixer/docker
 cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/mixer/cmd/mixs/linux_s390x_stripped/mixs .
 ```
 
