@@ -211,7 +211,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 
 * Build sidecar_initializer image
   ```bash
-docker build -f Dockerfile.sidecar_initializer -t istio/sidecar_initializer:0.4.0 .
+  docker build -f Dockerfile.sidecar_initializer -t istio/sidecar_initializer:0.4.0 .
   ```
 
 #### 2.4. Build envoy_debug image
