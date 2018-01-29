@@ -160,6 +160,7 @@ chmod +x fetch_cacerts.sh
 
 Copy built mixs binary to said path
 ```
+cd  $GOPATH/istio/mixture/docker
 cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/mixer/cmd/mixs/linux_s390x_stripped/mixs .
 ```
 
@@ -167,7 +168,7 @@ Create and copy the content of Mixer Dockerfile locally
 ```
 FROM s390x/ubuntu:16.04
 
-obtained from debian ca-certs deb using fetch_cacerts.sh
+# obtained from debian ca-certs deb using fetch_cacerts.sh
 ADD ca-certificates.tgz /
 ADD mixs /usr/local/bin/
 
