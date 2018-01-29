@@ -76,7 +76,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   ```bash
   git clone https://github.com/prometheus/statsd_exporter $GOPATH/src/github.com/prometheus/statsd_exporter
   cd $GOPATH/src/github.com/prometheus/statsd_exporter
-  git checkout v0.5.0
+  git checkout v0.4.0
   go build
   ```
 
@@ -94,7 +94,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 * Then build promethues/statsd_exporter image locally
   ```bash
   make docker
-  docker tag prom/statsd-exporter:v0.5.0 prom/statsd-exporter:latest
+  docker tag statsd-exporter:HEAD prom/statsd-exporter:latest
   ```
 
 #### 2.2. Build Mixer
