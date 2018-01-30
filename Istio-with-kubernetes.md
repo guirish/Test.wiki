@@ -300,6 +300,11 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 
 #### 2.8) Building Pilot
 
+* Copy `pilot-discovery` binary to <GOPATH>/istio/pilot/docker
+  ```
+   cp /$GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/pilot discovery/linux_s390x_stripped/pilot-discovery .
+  ```
+
 * Update the `Dockerfile.pilot` to point to s390x/ubuntu:16.04 
   ```diff
   --- a/pilot/docker/Dockerfile.pilot
