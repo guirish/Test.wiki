@@ -336,8 +336,8 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 
 * Build istio-ca image
   
-  cd $GOPATH/istio/security/docker
   ```
+  cd $GOPATH/istio/security/docker
   docker build -f Dockerfile.istio-ca -t istio/istio-ca:0.4.0 .
   ```
 
