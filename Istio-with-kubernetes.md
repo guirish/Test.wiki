@@ -341,6 +341,55 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   docker build -f Dockerfile.istio-ca -t istio/istio-ca:0.4.0 .
   ```
 
+### 3. Kubernetes local cluster setup with Istio
+#### 3.1. Setup local kubernetes cluster
+You must have Kubernetes cluster setup of version 1.7.3+ .You should also have a local configured copy of kubectl. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.8.md#v182) .
+Setup local cluster using kubeadm, ensure to run as an root user. Backend cluster networking should be enabled using either calico or flannel. At the time of creation of these build instructions Istio was verified using Kubernetes version 1.8.3 and with flannel backend.
+
+#### 3.2. Istio integration with Kubernetes
+  ```bash
+  cd $GOPATH/istio
+  ```
+
+* Update install/kubernetes/istio.yaml
+
+  ```diff
+  --- a/install/kubernetes/istio.yaml
+  +++ b/install/kubernetes/istio.yaml
+  @@ -1111,7 +1111,7 @@ data:
+	     #
+	     # Statsd metrics collector. Istio mixer exposes a UDP endpoint
+	     # to collect and convert statsd metrics into Prometheus metrics.
+  -      statsdUdpAddress: istio-mixer.istio-system:9125
+  +      #statsdUdpAddress: istio-mixer.istio-system:9125
+	     # Uncomment the following line to enable mutual TLS authentication between
+	     # sidecars and istio control plane.
+	     # controlPlaneAuthPolicy: MUTUAL_TLS
+  @@ -1315,8 +1315,6 @@ spec:
+	  	 - istio-ingress
+	  	 - --zipkinAddress
+	  	 - zipkin:9411
+  -        - --statsdUdpAddress
+  -        - istio-mixer:9125
+	  	 - --proxyAdminPort
+		 - "15000"
+  ```
+
+* Setup Istio Environment
+  
+Run istio.yaml and verify if all the istio pods are in running state.
+  ```
+  kubectl apply -f ./istio/install/kubernetes/istio.yaml
+  kubectl get pods -n istio-system
+  ```
+### 4. Usage samples
+The demos of the simple usage of Istio with Kubernetes can be found at
+* [Istio Ingress Controller](https://istio.io/docs/tasks/traffic-management/ingress.html)
+
+So far the Istio Ingress demo has been verified on s390x with Kubernetes v1.8.6 version when the porting was conducted. Also note that all images used in the demo should be s390x compatible. Images pulled directly from the Internet can be used for x86 only, using them on Linux on z will lead to errors.    
+
+
+
 
 
 
