@@ -16,7 +16,7 @@ _**General Notes:**_
 Instructions for building the basic Istio components, which includes `istioctl` and its  associated binaries can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
 
 ### 2. Build Istio component Images
-#### 2.1. Build prom/statsd-exporter
+#### 2.1) Build prom/statsd-exporter
 * Build `quay.io/prometheus/s390x/busybox` images which is referred while building prom/statsd-exporter
 
   ```bash
@@ -97,7 +97,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   docker tag statsd-exporter:HEAD prom/statsd-exporter:0.4.0
   ```
 
-#### 2.2. Build Mixer
+#### 2.2) Build Mixer
 
 * Build the ca-certificates.tgz file
   ```
@@ -187,7 +187,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   docker build -t istio/mixer:0.4.0 .
   ```
 
-#### 2.3. Build sidecar_initializer image
+#### 2.3) Build sidecar_initializer image
 
 * Copy `sidecar-initializer` binary to the pilot/docker folder
   ```bash
@@ -214,7 +214,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   docker build -f Dockerfile.sidecar_initializer -t istio/sidecar_initializer:0.4.0 .
   ```
 
-#### 2.4. Build envoy_debug image
+#### 2.4) Build envoy_debug image
 
 * Copy `envoy binary` to pilot/docker folder
 
@@ -241,7 +241,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   docker tag istio/envoy-debug:0.4.0 istio/debug:0.4.0 
   ```
 
-#### 2.5 Build proxy_debug image
+#### 2.5) Build proxy_debug image
 
 * Update base image in Dockerfile.proxy_debug
   ```diff
@@ -264,7 +264,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   docker build -f Dockerfile.proxy_debug -t istio/proxy_debug:0.4.0 .
   ```
 
-#### 2.6.Build istio/iptables
+#### 2.6) Build istio/iptables
 
 * Update base image to s390x/ubuntu in `Dockerfile.iptables`
   ```diff
@@ -281,7 +281,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   docker build -f Dockerfile.iptables -t istio/iptables:0.4.0 .
   ```
 
-#### 2.7. Build Proxy_init image
+#### 2.7) Build Proxy_init image
 
 * Update the `Dockerfile.proxy_init` to point to iptables
   ```diff
@@ -298,7 +298,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   docker build -f Dockerfile.proxy_init -t istio/proxy_init:0.4.0 .
   ```
 
-#### 2.8. Building Pilot
+#### 2.8) Building Pilot
 
 * Update the `Dockerfile.pilot` to point to s390x/ubuntu:16.04 
   ```diff
@@ -315,7 +315,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   docker build -f Dockerfile.pilot -t istio/pilot:0.4.0 .
   ```
 
-#### 2.9. Building Istio-ca 
+#### 2.9) Building Istio-ca 
 
 * Copy istio-ca binary to $GOPATH/istio/security/docker
   ```
@@ -342,11 +342,11 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   ```
 
 ### 3. Kubernetes local cluster setup with Istio
-#### 3.1. Setup local kubernetes cluster
+#### 3.1) Setup local kubernetes cluster
 You must have Kubernetes cluster setup of version 1.7.3+ .You should also have a local configured copy of kubectl. Download Kubernetes binary from [Kubernetes](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG-1.8.md#v182) .
 Setup local cluster using kubeadm, ensure to run as an root user. Backend cluster networking should be enabled using either calico or flannel. At the time of creation of these build instructions Istio was verified using Kubernetes version 1.8.3 and with flannel backend.
 
-#### 3.2. Istio integration with Kubernetes
+#### 3.2) Istio integration with Kubernetes
   ```bash
   cd $GOPATH/istio
   ```
@@ -377,7 +377,7 @@ Setup local cluster using kubeadm, ensure to run as an root user. Backend cluste
 
 * Setup Istio Environment
   
-Run istio.yaml and verify if all the istio pods are in running state.
+  Run istio.yaml and verify if all the istio pods are in running state.
   ```
   kubectl apply -f ./istio/install/kubernetes/istio.yaml
   kubectl get pods -n istio-system
