@@ -238,7 +238,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 
   ```bash
   docker build -f Dockerfile.envoy-debug -t istio/envoy-debug:0.4.0 .
-  docker tag istio/proxy_debug:0.4.0 istio/proxy:0.4.0 
+  docker tag istio/envoy_debug:0.4.0 istio/debug:0.4.0 
   ```
 
 #### 2.5 Build proxy_debug image
