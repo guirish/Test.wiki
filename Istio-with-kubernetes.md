@@ -200,14 +200,14 @@ Instructions for building the basic Istio components, which includes `istioctl` 
  Modify sidecar docker file with base image changes
  ```diff
  index ae6630c..af72556 100644
-  --- a/pilot/docker/Dockerfile.sidecar_initializer
-  +++ b/pilot/docker/Dockerfile.sidecar_initializer
-  @@ -1,3 +1,3 @@
-  -FROM scratch
-  +FROM s390x/ubuntu:16.04
-  ADD sidecar-initializer /usr/local/bin/
-  ENTRYPOINT ["/usr/local/bin/sidecar-initializer"]
-  ```
+ --- a/pilot/docker/Dockerfile.sidecar_initializer
+ +++ b/pilot/docker/Dockerfile.sidecar_initializer
+ @@ -1,3 +1,3 @@
+ -FROM scratch
+ +FROM s390x/ubuntu:16.04
+ ADD sidecar-initializer /usr/local/bin/
+ ENTRYPOINT ["/usr/local/bin/sidecar-initializer"]
+ ```
 
 * Build sidecar_initializer image
   ```bash
@@ -217,9 +217,11 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 #### 2.4. Build envoy_debug image
 
 * Copy `envoy binary` to pilot/docker folder
+
   ```bash
   cp  /<envoy_bin_path>/envoy $GOPATH/istio/pilot/docker/
   ```
+
 * Create Dockerfile.envoy-debug file
   ```
   touch Dockerfile.envoy-debug
@@ -233,6 +235,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   ```
 
 * Build envoy-debug image
+
   ```bash
   docker build -f Dockerfile.envoy-debug -t istio/envoy-debug:0.4.0 .
   docker tag istio/proxy_debug:0.4.0 istio/proxy:0.4.0 
@@ -241,94 +244,101 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 #### 2.5 Build proxy_debug image
 
 * Update base image in Dockerfile.proxy_debug
-```diff
---- a/pilot/docker/Dockerfile.proxy_debug
-+++ b/pilot/docker/Dockerfile.proxy_debug
-@@ -1,5 +1,5 @@
- # Change this and ../../WORKSPACE at the same time
--FROM gcr.io/istio-testing/envoy-debug:ef74122d5b2841883d7d976d8d11f7382f417b78
-+FROM istio/envoy-debug:0.4.0
- ADD pilot-agent /usr/local/bin/pilot-agent
-```
+  ```diff
+  --- a/pilot/docker/Dockerfile.proxy_debug
+  +++ b/pilot/docker/Dockerfile.proxy_debug
+  @@ -1,5 +1,5 @@
+  # Change this and ../../WORKSPACE at the same time
+  -FROM gcr.io/istio-testing/envoy-debug:ef74122d5b2841883d7d976d8d11f7382f417b78
+  +FROM istio/envoy-debug:0.4.0
+  ADD pilot-agent /usr/local/bin/pilot-agent
+  ```
 
 * Copy `pilot-agent` binary to <GOPATH>/istio/pilot/docker
-```
-cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/pilot-agent/linux_s390x_stripped/pilot-agent .
-```
+  ```
+  cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/pilot/cmd/pilot-agent/linux_s390x_stripped/pilot-agent .
+  ```
 
-Build proxy_debug image
-docker build -f Dockerfile.proxy_debug -t istio/proxy_debug:0.4.0 .
+* Build proxy_debug image
+  ```
+  docker build -f Dockerfile.proxy_debug -t istio/proxy_debug:0.4.0 .
+  ```
 
 #### 2.6.Build istio/iptables
-Update base image to s390x/ubuntu in Dockerfile.iptables
-```diff
---- a/pilot/docker/Dockerfile.iptables
-+++ b/pilot/docker/Dockerfile.iptables
-@@ -1,4 +1,4 @@
--FROM ubuntu:xenial
-+FROM s390x/ubuntu:16.04
-RUN apt-get update && apt-get install -y \
-```
 
-Build istio/iptables image
-```
-docker build -f Dockerfile.iptables -t istio/iptables:0.4.0 .
-```
+* Update base image to s390x/ubuntu in `Dockerfile.iptables`
+  ```diff
+  --- a/pilot/docker/Dockerfile.iptables
+  +++ b/pilot/docker/Dockerfile.iptables
+  @@ -1,4 +1,4 @@  
+  -FROM ubuntu:xenial
+  +FROM s390x/ubuntu:16.04
+  RUN apt-get update && apt-get install -y \
+  ```
+
+* Build `istio/iptables` image
+  ```
+  docker build -f Dockerfile.iptables -t istio/iptables:0.4.0 .
+  ```
 
 #### 2.7. Build Proxy_init image
-Update the baseimage to point to iptables
-```diff
---- a/pilot/docker/Dockerfile.proxy_init
-+++ b/pilot/docker/Dockerfile.proxy_init
-@@ -1,3 +1,3 @@
--FROM gcr.io/istio-testing/iptables:20170725-5a9fbbf
-+FROM istio/iptables:0.4.0
- ADD prepare_proxy.sh /usr/local/bin/
-```
 
-Build proxy_init image
-```
-docker build -f Dockerfile.proxy_init -t istio/proxy_init:0.4.0 .
-```
+* Update the baseimage to point to iptables
+  ```diff
+  --- a/pilot/docker/Dockerfile.proxy_init
+  +++ b/pilot/docker/Dockerfile.proxy_init
+  @@ -1,3 +1,3 @@
+  -FROM gcr.io/istio-testing/iptables:20170725-5a9fbbf
+  +FROM istio/iptables:0.4.0
+  ADD prepare_proxy.sh /usr/local/bin/
+  ```
+
+* Build proxy_init image
+  ```
+  docker build -f Dockerfile.proxy_init -t istio/proxy_init:0.4.0 .
+  ```
 
 #### 2.8. Building Pilot
-update the base image to point to s390x/ubuntu:16.04 
-```diff
---- a/pilot/docker/Dockerfile.pilot
-+++ b/pilot/docker/Dockerfile.pilot
-@@ -1,3 +1,3 @@
--FROM scratch
-+FROM s390x/ubuntu:16.04
- ADD pilot-discovery /usr/local/bin/
-```
 
-Build Pilot image
-```
-docker build -f Dockerfile.pilot -t istio/pilot:0.4.0 .
-```
+* Update the base image to point to s390x/ubuntu:16.04 
+  ```diff
+  --- a/pilot/docker/Dockerfile.pilot
+  +++ b/pilot/docker/Dockerfile.pilot
+  @@ -1,3 +1,3 @@
+  -FROM scratch
+  +FROM s390x/ubuntu:16.04
+  ADD pilot-discovery /usr/local/bin/
+  ```
+
+* Build Pilot image
+  ``` 
+  docker build -f Dockerfile.pilot -t istio/pilot:0.4.0 .
+  ```
 
 #### 2.9. Building Istio-ca 
-Copy istio-ca binary to $GOPATH/istio/security/docker
-```
-cd $GOPATH/istio/security/docker
-cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/security/cmd/istio_ca/linux_s390x_stripped/istio_ca .
-```
-Update Dockerfile
-```diff
---- a/security/docker/Dockerfile.istio-ca
-+++ b/security/docker/Dockerfile.istio-ca
-@@ -1,4 +1,4 @@
--FROM ubuntu:xenial
-+FROM s390x/ubuntu:16.04
+* Copy istio-ca binary to $GOPATH/istio/security/docker
+  ```
+  cd $GOPATH/istio/security/docker
+  cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/security/cmd/istio_ca/linux_s390x_stripped/istio_ca .
+  ```
+* Update Dockerfile
 
- ADD istio_ca /usr/local/bin/istio_ca
-```
+  ```diff
+  --- a/security/docker/Dockerfile.istio-ca
+  +++ b/security/docker/Dockerfile.istio-ca
+  @@ -1,4 +1,4 @@
+  -FROM ubuntu:xenial
+  +FROM s390x/ubuntu:16.04
 
-Build istio-ca image
-cd $GOPATH/istio/security/docker
-```
-docker build -f Dockerfile.istio-ca -t istio/istio-ca:0.4.0 .
-```
+  ADD istio_ca /usr/local/bin/istio_ca
+  ```
+
+* Build istio-ca image
+  
+  cd $GOPATH/istio/security/docker
+  ```
+  docker build -f Dockerfile.istio-ca -t istio/istio-ca:0.4.0 .
+  ```
 
 
 
