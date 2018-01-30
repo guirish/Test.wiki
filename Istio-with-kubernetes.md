@@ -283,7 +283,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 
 #### 2.7. Build Proxy_init image
 
-* Update the baseimage to point to iptables
+* Update the `Dockerfile.proxy_init` to point to iptables
   ```diff
   --- a/pilot/docker/Dockerfile.proxy_init
   +++ b/pilot/docker/Dockerfile.proxy_init
@@ -300,7 +300,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 
 #### 2.8. Building Pilot
 
-* Update the base image to point to s390x/ubuntu:16.04 
+* Update the `Dockerfile.pilot` to point to s390x/ubuntu:16.04 
   ```diff
   --- a/pilot/docker/Dockerfile.pilot
   +++ b/pilot/docker/Dockerfile.pilot
@@ -316,12 +316,13 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   ```
 
 #### 2.9. Building Istio-ca 
+
 * Copy istio-ca binary to $GOPATH/istio/security/docker
   ```
   cd $GOPATH/istio/security/docker
   cp $GOPATH/istio/bazel-out/s390x-fastbuild/bin/security/cmd/istio_ca/linux_s390x_stripped/istio_ca .
   ```
-* Update Dockerfile
+* Update `Dockerfile.istio-ca`
 
   ```diff
   --- a/security/docker/Dockerfile.istio-ca
