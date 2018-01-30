@@ -218,6 +218,8 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 
 * Copy `envoy binary` to pilot/docker folder
 
+  Copy the Envoy binary available at <envoy_binary_path> build from the [Proxy](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio-Prox) recipe in said path.
+
   ```bash
   cp  /<envoy_bin_path>/envoy $GOPATH/istio/pilot/docker/
   ```
@@ -227,7 +229,7 @@ Instructions for building the basic Istio components, which includes `istioctl` 
   touch Dockerfile.envoy-debug
   ```
 
-* Update Create Dockerfile.envoy-debug file
+* Update Dockerfile.envoy-debug file
   ```
   FROM s390x/ubuntu:16.04
 
