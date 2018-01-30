@@ -197,17 +197,17 @@ Instructions for building the basic Istio components, which includes `istioctl` 
 
 * Modify `Dockerfile.sidecar_initializer`
   
- Modify sidecar docker file with base image changes
- ```diff
- index ae6630c..af72556 100644
- --- a/pilot/docker/Dockerfile.sidecar_initializer
- +++ b/pilot/docker/Dockerfile.sidecar_initializer
- @@ -1,3 +1,3 @@
- -FROM scratch
- +FROM s390x/ubuntu:16.04
- ADD sidecar-initializer /usr/local/bin/
- ENTRYPOINT ["/usr/local/bin/sidecar-initializer"]
- ```
+   Modify sidecar docker file with base image changes
+   ```diff
+   index ae6630c..af72556 100644
+   --- a/pilot/docker/Dockerfile.sidecar_initializer
+   +++ b/pilot/docker/Dockerfile.sidecar_initializer
+   @@ -1,3 +1,3 @@
+   -FROM scratch
+   +FROM s390x/ubuntu:16.04
+   ADD sidecar-initializer /usr/local/bin/
+   ENTRYPOINT ["/usr/local/bin/sidecar-initializer"]
+   ```
 
 * Build sidecar_initializer image
   ```bash
