@@ -386,10 +386,20 @@ Setup local cluster using kubeadm, ensure to run as an root user. Backend cluste
 * Setup Istio Environment
   
   Run istio.yaml and verify if all the istio pods are in running state.
-  ```
+  ```bash
+  cd $GOPATH
   kubectl apply -f ./istio/install/kubernetes/istio.yaml
   kubectl get pods -n istio-system
   ```
+  You should get output in following form
+  ```bash
+  NAME                            READY     STATUS    RESTARTS   AGE
+  istio-ca-55b954ff7-w564v        1/1       Running   0          3m
+  istio-ingress-7df7c46c7-8bg7f   1/1       Running   0          3m
+  istio-mixer-59cc756b48-bhmql    3/3       Running   0          3m
+  istio-pilot-55bb7f5d9d-klmjg    2/2       Running   0          3m
+  ```
+
 ### 4. Usage samples
 The demos of the simple usage of Istio with Kubernetes can be found at
 * [Istio Ingress Controller](https://istio.io/docs/tasks/traffic-management/ingress.html)
