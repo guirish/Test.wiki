@@ -484,6 +484,7 @@ _**General Notes:**_
 
 * Build the binaries and docker image for typha
   ```bash
+  cd ..
   ARCH=s390x make calico/typha
   ```
 
