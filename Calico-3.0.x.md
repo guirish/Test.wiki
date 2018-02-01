@@ -504,7 +504,7 @@ _**General Notes:**_
   +++ b/Dockerfile
   @@ -1,4 +1,4 @@
   -FROM alpine:3.4
-  +FROM s390x/alpine:3.4
+  +FROM s390x/alpine:3.6
   
    MAINTAINER Gunjan Patel <gunjan@tigera.io>
   
