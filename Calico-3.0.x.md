@@ -2,8 +2,9 @@
 
 The instructions specify the steps to build `Calico` version [v3.0.1](http://docs.projectcalico.org/v3.0/releases/) on Linux on IBM Z  for following distributions:
 
-*    RHEL 7.3
-*    Ubuntu 16.04
+*    RHEL (7.1, 7.2, 7.3, 7.4)
+*    Ubuntu (16.04, 17.10)
+*    SLES (12, 12 SP1, 12 SP2, 12 SP3)
 
 
 _**General Notes:**_
@@ -19,12 +20,17 @@ _**General Notes:**_
 ### Building Calico
 ### 1. Install the system dependencies
 
-* RHEL 7.3
+* RHEL (7.1, 7.2, 7.3, 7.4)
   ```shell
   sudo yum install curl git wget tar gcc glibc-static.s390x make
   ```
   
-* Ubuntu 16.04
+* SLES (12, 12 SP1, 12 SP2, 12 SP3)
+  ```shell
+  sudo zypper install curl git wget tar gcc glibc-static.s390x make
+  ```
+
+* Ubuntu (16.04, 17.10)
   ```shell
   sudo apt-get update
   sudo apt-get install git curl tar gcc wget make
@@ -78,7 +84,7 @@ _**General Notes:**_
   cp Dockerfile Dockerfile.s390x
   ```
 
-* Modify the `Dockerfile.s390x` with following content
+* Modify `Dockerfile.s390x`
   ```diff
   --- Dockerfile  2018-01-22 04:07:31.479156000 -0500
   +++ Dockerfile.s390x    2018-01-22 04:32:10.226425000 -0500
@@ -96,28 +102,9 @@ _**General Notes:**_
   +RUN apk add --no-cache su-exec curl bash git openssh mercurial make wget util-linux tini
    RUN apk upgrade --no-cache
   
-   # Disable ssh host key checking
-  @@ -43,7 +43,6 @@
-       git checkout cc4415ed09f7073d595ee504cad4d98b71a3038e && \
-       go install github.com/alecthomas/gometalinter
-   RUN ln -s `which gometalinter` /usr/local/bin/gometalinter
-  -RUN gometalinter --install
-  
-   # Install license checking tool.
-   RUN go get github.com/pmezard/licenses
-  @@ -51,9 +50,6 @@
-   # Install tool to merge coverage reports.
-   RUN go get github.com/wadey/gocovmerge
-  
-  -# Install CLI tool for working with yaml files
-  -RUN go get github.com/mikefarah/yaml
-  -
-   # Install patched version of goveralls (upstream is bugged if not used from Travis).
-   RUN wget https://github.com/fasaxc/goveralls/releases/download/v0.0.1-smc/goveralls && \
-       chmod +x goveralls && \
   ```
 
-* Modify the `Makefile` with following content
+* Modify `Makefile` with following content
   ```diff
   diff --git a/Makefile b/Makefile
   index 3b95bf1..3b2fce6 100644
@@ -135,7 +122,7 @@ _**General Notes:**_
 * Then  build `calico/go-build` image
   ```shell
   make calico/go-build-s390x
-  docker tag calico/go-build:latest calico/go-build:latest
+  docker tag calico/go-build-s390x:latest calico/go-build:latest
   ```
 
 #### 3.2) Build `calicoctl` binary and `calico/ctl` image
@@ -146,7 +133,7 @@ _**General Notes:**_
   git checkout v2.0.0
   ```
 
-* Modify `Makefile` for s390x
+* Modify `Makefile`
 
   ```diff
   diff --git a/Makefile b/Makefile
@@ -185,7 +172,7 @@ _**General Notes:**_
   cp Dockerfile.calicoctl Dockerfile.calicoctl-s390x
   ```
 
-* Make the following changes to `Dockerfile.calicoctl.build-s390x`
+* Modify `Dockerfile.calicoctl.build-s390x`
   ```diff
   --- calicoctl/Dockerfile.calicoctl.build        2018-01-22 04:46:03.677783000 -0500
   +++ calicoctl/Dockerfile.calicoctl.build-s390x  2018-01-22 05:13:30.813417000 -0500
@@ -197,7 +184,7 @@ _**General Notes:**_
    # These are only required for running the tests in a container.
   ```
 
-* Also change `Dockerfile.calicoctl-s390x` as shown below
+* Also modify `Dockerfile.calicoctl-s390x`
   ```diff
   --- calicoctl/Dockerfile.calicoctl      2018-01-22 04:46:03.672889000 -0500
   +++ calicoctl/Dockerfile.calicoctl-s390x        2018-01-22 05:17:13.368985000 -0500
@@ -240,7 +227,7 @@ _**General Notes:**_
   git checkout v0.3.1
   ```
 
-* Modify `Dockerfile` as shown below
+* Modify `Dockerfile`
   ```diff
   diff --git a/Dockerfile b/Dockerfile
   index 193dbb1..f8f58ca 100644
@@ -267,7 +254,7 @@ _**General Notes:**_
   git checkout v1.0.0
   ```
 
-* Make the following changes to `Makefile` as shown below
+* Modify `Makefile`
   ```diff
   diff --git a/Makefile b/Makefile
   index ec18773..412f6d1 100644
@@ -300,7 +287,7 @@ _**General Notes:**_
   git checkout  v1.1.0
   ```
 
-* Modify `Dockerfile` as shown below
+* Modify `Dockerfile`
   ```diff
   diff --git a/Dockerfile b/Dockerfile
   index da657a0..fc2bfdb 100644
@@ -332,7 +319,7 @@ _**General Notes:**_
   cp Dockerfile Dockerfile-s390x
   ```
 
-* Modify `Dockerfile-s390x` as shown below
+* Modify `Dockerfile-s390x`
   ```diff
   --- Dockerfile  2018-01-23 01:54:41.670377000 -0500
   +++ Dockerfile-s390x    2018-01-23 02:09:39.545879000 -0500
@@ -365,7 +352,7 @@ _**General Notes:**_
   git checkout 3.0.1
   ```
 
-* Make the following changes to `Makefile`
+* Modify `Makefile`
   ```diff
   --- a/Makefile
   +++ b/Makefile
@@ -390,7 +377,7 @@ _**General Notes:**_
   cp Dockerfile Dockerfile-s390x
   ```
 
-* Edit `Dockerfile-s390x` as shown below
+* Modify `Dockerfile-s390x`
   ```diff
   --- Dockerfile  2018-01-22 08:47:16.737344000 -0500
   +++ Dockerfile-s390x    2018-01-23 05:14:01.172898000 -0500
@@ -432,7 +419,7 @@ _**General Notes:**_
   git checkout v0.6.0
   ```
 
-* Make the following changes to `Makefile`
+* Modify `Makefile`
   ```diff
   --- a/Makefile
   +++ b/Makefile
@@ -456,7 +443,7 @@ _**General Notes:**_
   cp Dockerfile Dockerfile-s390x
   ````
 
-* Make the following changes for `Dockerfile-s390x`
+* Modify `Dockerfile-s390x`
   ```diff
   --- Dockerfile  2018-01-23 04:08:58.475044000 -0500
   +++ Dockerfile-s390x    2018-01-23 04:28:43.147536000 -0500
@@ -516,7 +503,7 @@ _**General Notes:**_
   ```
 
 #### 3.9) Build image `calico/node`
-* download the source
+* Download the source
   ```shell
   git clone https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
   cd $GOPATH/src/github.com/projectcalico/calico
