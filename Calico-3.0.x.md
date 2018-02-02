@@ -84,7 +84,7 @@ _**General Notes:**_
   cp Dockerfile Dockerfile.s390x
   ```
 
-* Modify `Dockerfile.s390x`
+* Modify `Dockerfile.s390x` as below
   ```diff
   --- Dockerfile  2018-01-22 04:07:31.479156000 -0500
   +++ Dockerfile.s390x    2018-01-22 04:32:10.226425000 -0500
