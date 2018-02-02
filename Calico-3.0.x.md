@@ -84,7 +84,7 @@ _**General Notes:**_
   cp Dockerfile Dockerfile.s390x
   ```
 
-* Modify `Dockerfile.s390x` as below
+* Modify `Dockerfile.s390x` as follow
   ```diff
   --- Dockerfile  2018-01-22 04:07:31.479156000 -0500
   +++ Dockerfile.s390x    2018-01-22 04:32:10.226425000 -0500
@@ -126,14 +126,14 @@ _**General Notes:**_
   ```
 
 #### 3.2) Build `calicoctl` binary and `calico/ctl` image
-* download the source code
+* Download the source code
   ```bash
   git clone https://github.com/projectcalico/calicoctl $GOPATH/src/github.com/projectcalico/calicoctl
   cd $GOPATH/src/github.com/projectcalico/calicoctl
   git checkout v2.0.0
   ```
 
-* Modify `Makefile`
+* Modify `Makefile` as follow
 
   ```diff
   diff --git a/Makefile b/Makefile
@@ -165,14 +165,14 @@ _**General Notes:**_
   
   ```
 
-* create the following files
+* Create the following files
   ```bash
   cd calicoctl
   cp Dockerfile.calicoctl.build Dockerfile.calicoctl.build-s390x
   cp Dockerfile.calicoctl Dockerfile.calicoctl-s390x
   ```
 
-* Modify `Dockerfile.calicoctl.build-s390x`
+* Modify `Dockerfile.calicoctl.build-s390x` as follow
   ```diff
   --- calicoctl/Dockerfile.calicoctl.build        2018-01-22 04:46:03.677783000 -0500
   +++ calicoctl/Dockerfile.calicoctl.build-s390x  2018-01-22 05:13:30.813417000 -0500
@@ -184,7 +184,7 @@ _**General Notes:**_
    # These are only required for running the tests in a container.
   ```
 
-* Also modify `Dockerfile.calicoctl-s390x`
+* Also modify `Dockerfile.calicoctl-s390x` as follow
   ```diff
   --- calicoctl/Dockerfile.calicoctl      2018-01-22 04:46:03.672889000 -0500
   +++ calicoctl/Dockerfile.calicoctl-s390x        2018-01-22 05:17:13.368985000 -0500
@@ -227,7 +227,7 @@ _**General Notes:**_
   git checkout v0.3.1
   ```
 
-* Modify `Dockerfile`
+* Modify `Dockerfile` as follow
   ```diff
   diff --git a/Dockerfile b/Dockerfile
   index 193dbb1..f8f58ca 100644
@@ -247,14 +247,14 @@ _**General Notes:**_
   ```
 
 #### 3.4) Build `confd`
-* download the source code
+* Download the source code
   ```shell
   git clone https://github.com/projectcalico/confd $GOPATH/src/github.com/projectcalico/confd
   cd $GOPATH/src/github.com/projectcalico/confd
   git checkout v1.0.0
   ```
 
-* Modify `Makefile`
+* Modify `Makefile` as follow
   ```diff
   diff --git a/Makefile b/Makefile
   index ec18773..412f6d1 100644
@@ -287,7 +287,7 @@ _**General Notes:**_
   git checkout  v1.1.0
   ```
 
-* Modify `Dockerfile`
+* Modify `Dockerfile` as follow
   ```diff
   diff --git a/Dockerfile b/Dockerfile
   index da657a0..fc2bfdb 100644
@@ -319,7 +319,7 @@ _**General Notes:**_
   cp Dockerfile Dockerfile-s390x
   ```
 
-* Modify `Dockerfile-s390x`
+* Modify `Dockerfile-s390x` as follow
   ```diff
   --- Dockerfile  2018-01-23 01:54:41.670377000 -0500
   +++ Dockerfile-s390x    2018-01-23 02:09:39.545879000 -0500
@@ -352,7 +352,7 @@ _**General Notes:**_
   git checkout 3.0.1
   ```
 
-* Modify `Makefile`
+* Modify `Makefile` as follow
   ```diff
   --- a/Makefile
   +++ b/Makefile
@@ -377,7 +377,7 @@ _**General Notes:**_
   cp Dockerfile Dockerfile-s390x
   ```
 
-* Modify `Dockerfile-s390x`
+* Modify `Dockerfile-s390x` as follow
   ```diff
   --- Dockerfile  2018-01-22 08:47:16.737344000 -0500
   +++ Dockerfile-s390x    2018-01-23 05:14:01.172898000 -0500
@@ -419,7 +419,7 @@ _**General Notes:**_
   git checkout v0.6.0
   ```
 
-* Modify `Makefile`
+* Modify `Makefile` as follow
   ```diff
   --- a/Makefile
   +++ b/Makefile
@@ -443,7 +443,7 @@ _**General Notes:**_
   cp Dockerfile Dockerfile-s390x
   ````
 
-* Modify `Dockerfile-s390x`
+* Modify `Dockerfile-s390x` as follow
   ```diff
   --- Dockerfile  2018-01-23 04:08:58.475044000 -0500
   +++ Dockerfile-s390x    2018-01-23 04:28:43.147536000 -0500
@@ -510,7 +510,7 @@ _**General Notes:**_
   git checkout v3.0.1
   ```
 
-* Modify `calico_node/Makefile`
+* Modify `calico_node/Makefile` as follow
   ```diff
   diff --git a/calico_node/Makefile b/calico_node/Makefile
   index 7b7c186..8411f68 100644
@@ -546,7 +546,7 @@ _**General Notes:**_
 
   ```
 
-* Modify `calico_node/Dockerfile`
+* Modify `calico_node/Dockerfile` as follow
   ```diff
   diff --git a/calico_node/Dockerfile b/calico_node/Dockerfile
   index 9720e5e..363ee23 100644
@@ -629,10 +629,8 @@ Check the output and confirm  that `calico/node` is  successfully started.
 
 ### 4. Calico Integration
 
-#### 4. 1 [Calico with Docker](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Docker)
-#### 4. 2 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
-#### 4. 3 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
-#### 4. 4 [Calico with Mesos](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Mesos)
+#### 4. 1 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
+#### 4. 2 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
 
 
 ### References:
