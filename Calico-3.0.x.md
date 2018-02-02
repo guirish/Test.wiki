@@ -135,6 +135,7 @@ _**General Notes:**_
 * Then  build `calico/go-build` image
   ```shell
   make calico/go-build-s390x
+  docker tag calico/go-build:latest calico/go-build:latest
   ```
 
 #### 3.2) Build `calicoctl` binary and `calico/ctl` image
@@ -261,7 +262,6 @@ _**General Notes:**_
 #### 3.4) Build `confd`
 * download the source code
   ```shell
-  docker tag calico/go-build:latest calico/go-build:v0.8
   git clone https://github.com/projectcalico/confd $GOPATH/src/github.com/projectcalico/confd
   cd $GOPATH/src/github.com/projectcalico/confd
   git checkout v1.0.0
