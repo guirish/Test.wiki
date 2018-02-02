@@ -86,8 +86,6 @@ _**General Notes:**_
 
 * Modify `Dockerfile.s390x` as follow
   ```diff
-  --- Dockerfile  2018-01-22 04:07:31.479156000 -0500
-  +++ Dockerfile.s390x    2018-01-22 04:32:10.226425000 -0500
   @@ -1,4 +1,4 @@
   -FROM golang:1.9.2-alpine3.6
   +FROM s390x/golang:1.9.2-alpine3.6
@@ -106,10 +104,6 @@ _**General Notes:**_
 
 * Modify `Makefile` with following content
   ```diff
-  diff --git a/Makefile b/Makefile
-  index 3b95bf1..3b2fce6 100644
-  --- a/Makefile
-  +++ b/Makefile
   @@ -4,3 +4,6 @@ calico/go-build:
   
    calico/go-build-ppc64le:
@@ -136,10 +130,6 @@ _**General Notes:**_
 * Modify `Makefile` as follow
 
   ```diff
-  diff --git a/Makefile b/Makefile
-  index ee456ed..ae5a87d 100644
-  --- a/Makefile
-  +++ b/Makefile
   @@ -25,6 +25,12 @@ ifeq ($(ARCH),ppc64le)
           GO_BUILD_VER:=latest
    endif
@@ -174,8 +164,6 @@ _**General Notes:**_
 
 * Modify `Dockerfile.calicoctl.build-s390x` as follow
   ```diff
-  --- calicoctl/Dockerfile.calicoctl.build        2018-01-22 04:46:03.677783000 -0500
-  +++ calicoctl/Dockerfile.calicoctl.build-s390x  2018-01-22 05:13:30.813417000 -0500
   @@ -1,4 +1,4 @@
   -FROM golang:1.7
   +FROM s390x/golang:1.8.3
@@ -186,8 +174,6 @@ _**General Notes:**_
 
 * Also modify `Dockerfile.calicoctl-s390x` as follow
   ```diff
-  --- calicoctl/Dockerfile.calicoctl      2018-01-22 04:46:03.672889000 -0500
-  +++ calicoctl/Dockerfile.calicoctl-s390x        2018-01-22 05:17:13.368985000 -0500
   @@ -1,21 +1,10 @@
   -FROM alpine:3.4
   +FROM s390x/alpine:3.6
@@ -229,10 +215,6 @@ _**General Notes:**_
 
 * Modify `Dockerfile` as follow
   ```diff
-  diff --git a/Dockerfile b/Dockerfile
-  index 193dbb1..f8f58ca 100644
-  --- a/Dockerfile
-  +++ b/Dockerfile
   @@ -1,4 +1,4 @@
   -FROM alpine:latest
   +FROM s390x/alpine:3.6
@@ -256,10 +238,6 @@ _**General Notes:**_
 
 * Modify `Makefile` as follow
   ```diff
-  diff --git a/Makefile b/Makefile
-  index ec18773..412f6d1 100644
-  --- a/Makefile
-  +++ b/Makefile
   @@ -14,6 +14,11 @@ ifeq ($(ARCH),ppc64le)
           GO_BUILD_VER?=latest
    endif
@@ -289,10 +267,6 @@ _**General Notes:**_
 
 * Modify `Dockerfile` as follow
   ```diff
-  diff --git a/Dockerfile b/Dockerfile
-  index da657a0..fc2bfdb 100644
-  --- a/Dockerfile
-  +++ b/Dockerfile
   @@ -1,4 +1,4 @@
   -FROM alpine
   +FROM s390x/alpine:3.6
@@ -316,8 +290,6 @@ _**General Notes:**_
 
 * Modify `Makefile` as follow
   ```diff
-  --- a/Makefile
-  +++ b/Makefile
   @@ -13,6 +13,11 @@ ifeq ($(ARCH),ppc64le)
           GO_BUILD_VER?=latest
    endif
@@ -340,8 +312,6 @@ _**General Notes:**_
 
 * Modify `Dockerfile-s390x` as follow
   ```diff
-  --- Dockerfile  2018-01-23 04:08:58.475044000 -0500
-  +++ Dockerfile-s390x    2018-01-23 04:28:43.147536000 -0500
   @@ -1,5 +1,5 @@
   -FROM alpine:3.4
   -MAINTAINER Shaun Crampton <shaun@tigera.io>
@@ -385,8 +355,6 @@ _**General Notes:**_
 
 * Modify `Dockerfile-s390x` as follow
   ```diff
-  --- Dockerfile  2018-01-23 01:54:41.670377000 -0500
-  +++ Dockerfile-s390x    2018-01-23 02:09:39.545879000 -0500
   @@ -1,11 +1,11 @@
   -FROM golang:1.9.2
   +FROM s390x/golang:1.9.2
@@ -418,8 +386,6 @@ _**General Notes:**_
 
 * Modify `Makefile` as follow
   ```diff
-  --- a/Makefile
-  +++ b/Makefile
   @@ -58,6 +58,12 @@ ifeq ($(ARCH),ppc64le)
           FV_TYPHAIMAGE?=calico/typha-ppc64le:latest
    endif
@@ -443,8 +409,6 @@ _**General Notes:**_
 
 * Modify `Dockerfile-s390x` as follow
   ```diff
-  --- Dockerfile  2018-01-22 08:47:16.737344000 -0500
-  +++ Dockerfile-s390x    2018-01-23 05:14:01.172898000 -0500
   @@ -1,20 +1,10 @@
   -FROM alpine:3.4
   -MAINTAINER Shaun Crampton <shaun@tigera.io>
@@ -485,10 +449,6 @@ _**General Notes:**_
   
 * Modify `Dockerfile` to change `FROM alpine:3.4` to `FROM s390x/alpine:3.6` and run
   ```diff
-  diff --git a/Dockerfile b/Dockerfile
-  index afa9033..9901b64 100644
-  --- a/Dockerfile
-  +++ b/Dockerfile
   @@ -1,4 +1,4 @@
   -FROM alpine:3.4
   +FROM s390x/alpine:3.6
@@ -512,10 +472,6 @@ _**General Notes:**_
 
 * Modify `calico_node/Makefile` as follow
   ```diff
-  diff --git a/calico_node/Makefile b/calico_node/Makefile
-  index 7b7c186..8411f68 100644
-  --- a/calico_node/Makefile
-  +++ b/calico_node/Makefile
   @@ -137,7 +137,7 @@ dist/calicoctl-v1.0.2:
    # variables.  These are used for the STs.
    dist/calicoctl:
@@ -548,10 +504,6 @@ _**General Notes:**_
 
 * Modify `calico_node/Dockerfile` as follow
   ```diff
-  diff --git a/calico_node/Dockerfile b/calico_node/Dockerfile
-  index 9720e5e..363ee23 100644
-  --- a/calico_node/Dockerfile
-  +++ b/calico_node/Dockerfile
   @@ -11,21 +11,18 @@
    # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    # See the License for the specific language governing permissions and
