@@ -6,7 +6,7 @@ Calico enables networking and network policy in Kubernetes clusters across the c
 *    Ubuntu 16.04 
 
 _**General Notes:**_
-* _When following the steps below please use a super permission user unless otherwise specified._
+* _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
@@ -18,7 +18,7 @@ Instructions for building the basic Calico components, which includes `calicoctl
 #### 2.1. Install Calico CNI plugins
 * Create `/opt/cni/bin` on your machine
   ```bash
-  mkdir -p /opt/cni/bin
+  sudo mkdir -p /opt/cni/bin
   ```
 
 * Download the source code for cni-plugin
@@ -84,7 +84,7 @@ Instructions for building the basic Calico components, which includes `calicoctl
 * Build CNI plugins binaries and CNI image
   ```bash
   ARCH=s390x make docker-image
-  cp dist/s390x/* /opt/cni/bin
+  sudo cp dist/s390x/* /opt/cni/bin
   docker tag  calico/cni-s390x:latest quay.io/calico/cni:v2.0.1
   ```
 
