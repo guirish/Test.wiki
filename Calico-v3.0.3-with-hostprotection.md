@@ -14,13 +14,13 @@ Instructions for building the basic Calico components, which include `calicoctl`
 
    * For RHEL 7.3, 7.4
 ```shell
-   yum install ipset iptables
+   sudo yum install ipset iptables
 ```
 
    * For Ubuntu 16.04
 ```shell
-   apt-get update
-   apt-get install ipset iptables
+   sudo apt-get update
+   sudo apt-get install ipset iptables
 ```
 ### 3. Run Calico to Secure Host Interfaces
 After building `calictoctl` and `calico-felix`, it is ready to run [Using Calico to Secure Host Interfaces](http://docs.projectcalico.org/v3.0/getting-started/bare-metal/bare-metal), which contains follows:
