@@ -6,7 +6,7 @@ The instructions specify the steps to build `Calico` version [v3.0.3](http://doc
 *    Ubuntu 16.04
 
 
-_*Note:*_ _SLES distributions are not supported due to iptables [issue](https://github.com/projectcalico/calico/issues/1676#issuecomment-375264867)._
+_*Note:*_ _SLES distributions are not supported due to "unable to program iptables" error observed after introduction of xt_ipvs module in v3.x. For details refer [issue](https://github.com/projectcalico/calico/issues/1676#issuecomment-375264867)._
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -254,7 +254,7 @@ _**General Notes:**_
    .SUFFIXES:
   ```
 
-* Modify `Dockerfile` to change `FROM alpine` to `FROM s390x/alpine:3.6`,
+* Modify `Dockerfile` to change `FROM alpine` to `FROM s390x/alpine:3.6`
   
 * Build the `confd` binaries
   ```bash
@@ -625,7 +625,7 @@ _**General Notes:**_
 
 Check the output and confirm  that `calico/node` is  successfully started.
 
-### 2.11 Calico testcases
+### 2.11 Calico testcases (Optional)
 
 * Build `docker-1.13.1`
 ```shell
