@@ -6,7 +6,7 @@ The instructions specify the steps to build `Calico` version [v3.0.3](http://doc
 *    Ubuntu (16.04, 17.10)
 
 
-_**Note:**_ _In Felix version 3.0.3, there is an issue 'unable to program iptables' observed while running System tests only on SLES distributions due to introduction of xt_ipvs module, which has been fixed in felix version 3.1.0-rc1. For details refer [issue](https://github.com/projectcalico/calico/issues/1676#issuecomment-375264867)._
+_**Note:**_ _In Felix version 3.0.3, there is an issue 'unable to program iptables' observed while running System tests only on SLES distributions due to introduction of xt_ipvs module, which has been fixed in felix version 3.1.0-rc1. For details refer [issue](https://github.com/projectcalico/calico/issues/1676)._
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
