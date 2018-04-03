@@ -6,7 +6,7 @@ The instructions specify the steps to build `Calico` version [v3.0.3](http://doc
 *    Ubuntu (16.04, 17.10)
 
 
-_**Note:**_ _SLES distributions are not supported due to "unable to program iptables" error observed after introduction of xt_ipvs module in v3.x. For details refer [issue](https://github.com/projectcalico/calico/issues/1676#issuecomment-375264867)._
+_**Note:**_ _In Felix version 3.0.3, there is an issue 'unable to program iptables' observed while running System tests only on SLES distributions due to introduction of xt_ipvs module, which has been fixed in felix version 3.1.0-rc1. For details refer [issue](https://github.com/projectcalico/calico/issues/1676#issuecomment-375264867)._
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -627,68 +627,6 @@ Check the output and confirm  that `calico/node` is  successfully started.
 
 ### 2.11 Calico testcases (Optional)
 
-* Build `docker-1.13.1`
-```shell
-   cd  $GOPATH/src/github.com/projectcalico/
-   git clone https://github.com/docker/docker
-   cd docker
-   git checkout v1.13.1
-   make binary
-   cd bundles/1.13.1/binary-daemon
-   cp ../binary-client/docker-1.13.1 .
-   ln -s docker-1.13.1 docker
-   tar cvf dd-1.13.1.tar docker*
-   gzip dd-1.13.1.tar
-```
-The built executable files are in `bundles/1.13.1/binary-client` and `bundles/1.13.1/binary-daemon`
-
-```shell
-   cd  $GOPATH/src/github.com/projectcalico/
-   git clone https://github.com/docker-library/docker docker-lib
-   cd docker-lib
-   git checkout bf822e2b9b4f755156b825444562c9865f22557f
-   cd 17.03
-   cp  $GOPATH/src/github.com/projectcalico/docker/bundles/1.13.1/binary-daemon/dd-1.13.1.tar.gz .
-```
-Modify `Dockerfile` to install docker system (1.13.1) built before
-  
-```diff
-@@ -1,21 +1,17 @@
--FROM alpine:3.5
-+FROM s390x/alpine:3.6
-
-RUN apk add --no-cache \
-                ca-certificates \
-                curl \
-                openssl
-
--ENV DOCKER_BUCKET get.docker.com
--ENV DOCKER_VERSION 17.09.1-ce
--ENV DOCKER_SHA256 820d13b5699b5df63f7032c8517a5f118a44e2be548dd03271a86656a544af55
--
-+COPY dd-1.13.1.tar.gz /tmp/
-RUN set -x \
--       && curl -fSL "https://${DOCKER_BUCKET}/builds/Linux/x86_64/docker-${DOCKER_VERSION}.tgz" -o docker.tgz \
--       && echo "${DOCKER_SHA256} *docker.tgz" | sha256sum -c - \
--       && tar -xzvf docker.tgz \
--       && mv docker/* /usr/local/bin/ \
--       && rmdir docker \
--       && rm docker.tgz \
-+        && mkdir -p /tmp/docker \
-+       && tar -xzvf /tmp/dd-1.13.1.tar.gz -C /tmp/docker \
-+        && rm -rf /tmp/docker/*m5 /tmp/docker/*sha256 \
-+       && mv /tmp/docker/docker*  /usr/local/bin/ \
-+       && rm -rf /tmp/docker \
-        && docker -v
-
-```
-
-Build image `docker:1.13.1`
-
-```shell
-    docker build -t docker:1.13.1 .
-```
-
 * Build `etcd`
 
   ```
@@ -927,7 +865,7 @@ Build image `docker:1.13.1`
   # - volume mount your ST source code
   # - run 'nosetests'
   -FROM docker:1.13.0
-  +FROM docker:1.13.1
+  +FROM s390x/docker:18.03.0
   MAINTAINER Tom Denham <tom@projectcalico.org>
 
   # Running STs in this container requires that it has all dependencies installed
