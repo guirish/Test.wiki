@@ -3,10 +3,8 @@
 The instructions specify the steps to build `Calico` version [v3.0.3](http://docs.projectcalico.org/v3.0/releases/) on Linux on IBM Z  for following distributions:
 
 *    RHEL (7.3, 7.4)
+*    SLES (12 SP2, 12 SP3)
 *    Ubuntu (16.04, 17.10)
-
-
-_**Note:**_ _In Felix version 3.0.3, there is an issue 'unable to program iptables' observed while running System tests only on SLES distributions due to introduction of xt_ipvs module, which has been fixed in felix version 3.1.0-rc1. For details refer [issue](https://github.com/projectcalico/calico/issues/1676)._
 
 _**General Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -25,7 +23,12 @@ _**General Notes:**_
   ```shell
   sudo yum install curl git wget tar gcc glibc-static.s390x make
   ```
-  
+ 
+* SLES (12 SP2, 12 SP3)
+  ```shell
+  sudo zypper install curl git wget tar gcc glibc-static.s390x make
+  ```
+ 
 * Ubuntu (16.04, 17.10)
   ```shell
   sudo apt-get update
@@ -358,59 +361,71 @@ _**General Notes:**_
   ```
 
 * Build `felix`
-  ```shell
-  git clone https://github.com/projectcalico/felix $GOPATH/src/github.com/projectcalico/felix
-  cd $GOPATH/src/github.com/projectcalico/felix
-  git checkout 3.0.3
-  ```
 
-* Modify `Makefile` as follows
-  ```diff
-  @@ -58,6 +58,12 @@ ifeq ($(ARCH),ppc64le)
-          FV_TYPHAIMAGE?=calico/typha-ppc64le:latest
-   endif
+  * RHEL (7.3, 7.4) and Ubuntu (16.04, 17.10)
+
+     ```shell
+      git clone https://github.com/projectcalico/felix $GOPATH/src/github.com/projectcalico/felix
+      cd $GOPATH/src/github.com/projectcalico/felix
+      git checkout 3.0.3
+     ```
+
+    * Modify `Makefile` as follows
+      ```diff
+      @@ -58,6 +58,12 @@ ifeq ($(ARCH),ppc64le)
+              FV_TYPHAIMAGE?=calico/typha-ppc64le:latest
+       endif
   
-  +ifeq ($(ARCH),s390x)
-  +       ARCHTAG:=-s390x
-  +       GO_BUILD_VER?=latest
-  +       FV_TYPHAIMAGE?=calico/typha-s390x:latest
-  +endif
-  +
-   GO_BUILD_CONTAINER?=calico/go-build$(ARCHTAG):$(GO_BUILD_VER)
-   FV_ETCDIMAGE?=quay.io/coreos/etcd:v3.2.5$(ARCHTAG)
-   FV_K8SIMAGE?=gcr.io/google_containers/hyperkube$(ARCHTAG):v1.7.5
-  ```
+      +ifeq ($(ARCH),s390x)
+      +       ARCHTAG:=-s390x
+      +       GO_BUILD_VER?=latest
+      +       FV_TYPHAIMAGE?=calico/typha-s390x:latest
+      +endif
+      +
+       GO_BUILD_CONTAINER?=calico/go-build$(ARCHTAG):$(GO_BUILD_VER)
+       FV_ETCDIMAGE?=quay.io/coreos/etcd:v3.2.5$(ARCHTAG)
+       FV_K8SIMAGE?=gcr.io/google_containers/hyperkube$(ARCHTAG):v1.7.5
+      ```
 
-* Change directory to `docker-image` folder
-  ```bash
-  cd docker-image
-  ```
+    * Change directory to `docker-image` folder
+      ```bash
+      cd docker-image
+      ```
 
-* Create `Dockerfile-s390x` with following content
-  ```diff
-  FROM s390x/alpine:3.6
-  MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
+    * Create `Dockerfile-s390x` with following content
+      ```diff
+      FROM s390x/alpine:3.6
+      MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
 
-  # Since our binary isn't designed to run as PID 1, run it via the tini init daemon.
-  RUN apk --no-cache add --update tini
-  ENTRYPOINT ["/sbin/tini", "--"]
+      # Since our binary isn't designed to run as PID 1, run it via the tini init daemon.
+      RUN apk --no-cache add --update tini
+      ENTRYPOINT ["/sbin/tini", "--"]
 
-  # Install Felix's dependencies.
-  RUN apk --no-cache add ip6tables ipset iputils iproute2 conntrack-tools
+      # Install Felix's dependencies.
+      RUN apk --no-cache add ip6tables ipset iputils iproute2 conntrack-tools
 
-  ADD felix.cfg /etc/calico/felix.cfg
-  ADD calico-felix-wrapper usr/bin
+      ADD felix.cfg /etc/calico/felix.cfg
+      ADD calico-felix-wrapper usr/bin
 
-  # Put out binary in /code rather than directly in /usr/bin.  This allows the downstream builds
-  # to more easily extract the Felix build artefacts from the container.
-  RUN mkdir /code
-  ADD bin/calico-felix /code
-  WORKDIR /code
-  RUN ln -s /code/calico-felix /usr/bin
+      # Put out binary in /code rather than directly in /usr/bin.  This allows the downstream builds
+      # to more easily extract the Felix build artefacts from the container.
+      RUN mkdir /code
+      ADD bin/calico-felix /code
+      WORKDIR /code
+      RUN ln -s /code/calico-felix /usr/bin
 
-  # Run felix by default
-  CMD ["calico-felix-wrapper"]
-  ```
+      # Run felix by default
+      CMD ["calico-felix-wrapper"]
+      ```
+
+  * SLES (12 SP2, 12 SP3)
+
+     _**Note:**_ _In Felix version 3.0.3, there is an issue 'unable to program iptables' observed while running System tests only on SLES distributions due to introduction of xt_ipvs module, which has been fixed in felix version 3.1.0-rc1. For details refer [issue](https://github.com/projectcalico/calico/issues/1676)._
+     ```shell
+      git clone https://github.com/projectcalico/felix $GOPATH/src/github.com/projectcalico/felix
+      cd $GOPATH/src/github.com/projectcalico/felix
+      git checkout 3.1.0-rc1
+     ```
 
 * Build the felix binaries
   ```bash
@@ -638,7 +653,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   
   Modify `Dockerfile-release` for s390x
   
-  ```
+  ```diff
   @@ -1,7 +1,9 @@
   -FROM alpine:latest
   +FROM s390x/alpine:3.6
