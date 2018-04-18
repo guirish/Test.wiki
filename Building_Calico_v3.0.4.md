@@ -14,7 +14,7 @@ _**General Notes:**_
 ### Prerequisites
   * Go
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
-  * Docker -- Instructions for install Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html) (docker-ce <= 17.05.0 or >= 18.03.0 is required to avoid docker oci run time error.)
+  * Docker -- Instructions for install Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html) (docker-ce <= 17.05.0 or >= 18.03.0 is required to avoid docker oci run time error)
   * etcd  -- Instructions for building etcd can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-etcd)
 ### Building Calico
 ### 1. Install the system dependencies
