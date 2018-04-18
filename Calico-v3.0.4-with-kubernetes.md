@@ -3,7 +3,7 @@
 Calico enables networking and network policy in Kubernetes clusters across the cloud. The instructions provided you the steps to integrate Calico with Kubernetes on Linux on IBM Z for following distribution:
 
 *    RHEL (7.3, 7.4)
-*    Ubuntu (16.04, 17.10)
+*    Ubuntu (16.04, 17.10, 18.04)
 *    SLES (12 SP2, 12 SP3) 
 
 _**General Notes:**_
@@ -94,7 +94,7 @@ Instructions for building the basic Calico components, which includes `calicoctl
   ```bash
   git clone https://github.com/projectcalico/k8s-policy.git $GOPATH/src/github.com/projectcalico/k8s-policy
   cd $GOPATH/src/github.com/projectcalico/k8s-policy
-  git checkout v2.0.1
+  git checkout v2.0.2
   ```
 
 * Modify `Makefile` as follows
@@ -138,7 +138,7 @@ Instructions for building the basic Calico components, which includes `calicoctl
 * Then build the image
   ```bash
   ARCH=s390x make docker-image
-  docker tag calico/kube-controllers-s390x quay.io/calico/kube-controllers:v2.0.1
+  docker tag calico/kube-controllers-s390x quay.io/calico/kube-controllers:v2.0.2
   ```
 
 ### 3. Install Calico in Kubernetes environment
