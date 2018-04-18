@@ -404,7 +404,7 @@ _**General Notes:**_
 
   * SLES (12 SP2, 12 SP3) and Ubuntu (16.04, 17.10, 18.04)
 
-     _**Note:**_ _In Felix version 3.0.3, there is an issue 'unable to program iptables' observed while running System tests only on SLES distributions due to introduction of xt_ipvs module, which has been fixed in felix version 3.1.0-rc1. For details refer [issue](https://github.com/projectcalico/calico/issues/1676)._
+     _**Note:**_ _In Felix version 3.0.3, there is an issue 'unable to program iptables' observed while running System tests on SLES and Ubuntu distributions due to introduction of xt_ipvs module, which has been fixed in felix version 3.1.0-rc1. For details refer [issue](https://github.com/projectcalico/calico/issues/1676)._
      ```shell
       git clone https://github.com/projectcalico/felix $GOPATH/src/github.com/projectcalico/felix
       cd $GOPATH/src/github.com/projectcalico/felix
