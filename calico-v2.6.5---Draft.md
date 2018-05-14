@@ -502,6 +502,63 @@ Build `calico/node`
 
 Check the output and confirm  that `calico/node` is  successfully started.
 
+### 2.11 Calico testcases (Optional)
+
+* Build `etcd`
+
+  ```
+  cd $GOPATH/src/github.com/projectcalico/
+  git clone https://github.com/coreos/etcd
+  cd etcd
+  git checkout v3.3.1
+  ```
+  
+  Modify `Dockerfile-release` for s390x
+  
+  ```diff
+  @@ -1,7 +1,9 @@
+  -FROM alpine:latest
+  +FROM s390x/alpine:3.6
+  +
+  +ADD bin/etcd /usr/local/bin/
+  +ADD bin/etcdctl /usr/local/bin/
+  +ENV ETCD_UNSUPPORTED_ARCH=s390x
+
+  -ADD etcd /usr/local/bin/
+  -ADD etcdctl /usr/local/bin/
+  RUN mkdir -p /var/etcd/
+  RUN mkdir -p /var/lib/etcd/
+ 
+  ```
+  
+  Then build etcd and image
+  
+  ```
+  ./build
+  docker build -f Dockerfile-release  -t quay.io/coreos/etcd .
+  cd bin
+  tar cvf etcd-v3.3.1-linux-s390x.tar etcd etcdctl
+  gzip etcd-v3.3.1-linux-s390x.tar
+  ```
+
+* Build CNI plugins binaries and CNI image
+
+    ```
+    sudo mkdir -p /opt/cni/bin
+    git clone https://github.com/projectcalico/cni-plugin.git $GOPATH/src/github.com/projectcalico/cni-plugin
+    cd $GOPATH/src/github.com/projectcalico/cni-plugin
+    git checkout v1.11.2
+    mkdir dist
+    ```
+    
+	Modify `Dockerfile` to change `FROM busybox` to `FROM s390x/busybox`
+    
+    Then build CNI binaries and image
+    ```
+    make docker-image
+    sudo cp dist/* /opt/cni/bin
+    docker tag calico/cni:latest quay.io/calico/cni:v1.11.2
+    ```
 
 ### 3. Calico Integration
 
