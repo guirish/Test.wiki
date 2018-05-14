@@ -291,8 +291,58 @@ Build `felix`
    git clone https://github.com/projectcalico/felix $GOPATH/src/github.com/projectcalico/felix
    cd $GOPATH/src/github.com/projectcalico/felix
    git checkout 2.6.4
-   make bin/calico-felix
 ```
+
+* Modify `Makefile` as follows
+  ```diff
+  @@ -59,6 +59,10 @@ ifeq ($(ARCH),ppc64le)
+   GO_BUILD_VER:=latest
+   endif
+
+  +ifeq ($(ARCH),s390x)
+  +GO_BUILD_VER:=latest
+  +endif
+  +
+   GO_BUILD_CONTAINER?=calico/go-build$(ARCHTAG):$(GO_BUILD_VER)
+
+   help:
+  ```
+
+* Change directory to `docker-image` folder
+  ```bash
+  cd docker-image
+  ```
+
+* Create `Dockerfile-s390x` with following content
+  ```diff
+  FROM s390x/alpine:3.6
+  MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
+
+  # Since our binary isn't designed to run as PID 1, run it via the tini init daemon.
+  RUN apk --no-cache add --update tini
+  ENTRYPOINT ["/sbin/tini", "--"]
+
+  # Install Felix's dependencies.
+  RUN apk --no-cache add ip6tables ipset iputils iproute2 conntrack-tools
+
+  ADD felix.cfg /etc/calico/felix.cfg
+
+  # Put out binary in /code rather than directly in /usr/bin.  This allows the downstream builds
+  # to more easily extract the Felix build artefacts from the container.
+  RUN mkdir /code
+  ADD bin/calico-felix /code
+  WORKDIR /code
+  RUN ln -s /code/calico-felix /usr/bin
+
+  # Run felix by default
+  CMD ["calico-felix"]
+  ```
+
+* Build the felix binaries
+  ```bash
+  cd $GOPATH/src/github.com/projectcalico/felix
+  ARCH=s390x make calico/felix
+  ```
 
 #### 2.7 Build `Typha`
 * Download the source code
