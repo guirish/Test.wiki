@@ -294,8 +294,22 @@ Build `felix`
    make bin/calico-felix
 ```
 
+#### 2.7 Build `Typha`
+* Download the source code
+  ```bash
+  git clone https://github.com/projectcalico/typha $GOPATH/src/github.com/projectcalico/typha
+  cd $GOPATH/src/github.com/projectcalico/typha
+  git checkout v0.5.4
+  ```
 
-##### 2.7 Build `calico-bgp-daemon`
+* Modify `docker-image/Dockerfile` to change `FROM alpine:3.4` to `FROM s390x/alpine:3.6`
+
+* Build the binaries and docker image for typha
+  ```bash
+  make calico/typha
+  ```
+
+##### 2.8 Build `calico-bgp-daemon`
 
 ```shell
    git clone https://github.com/projectcalico/calico-bgp-daemon $GOPATH/src/github.com/projectcalico/calico-bgp-daemon
@@ -308,7 +322,7 @@ Modify `Dockerfile` to change `FROM alpine:3.4` to `FROM s390x/alpine:3.6` and r
    make build-containerized
 ```
 
-##### 2.8 Build image `calico/node`
+##### 2.9 Build image `calico/node`
 
 ```shell
    git clone https://github.com/projectcalico/calico $GOPATH/src/github.com/projectcalico/calico
@@ -317,6 +331,15 @@ Modify `Dockerfile` to change `FROM alpine:3.4` to `FROM s390x/alpine:3.6` and r
 ```
 Modify `calico_node/Makefile`
 ```diff
+@@ -202,7 +202,7 @@ $(NODE_CONTAINER_BIN_DIR)/confd:
+        -docker rm -f calico-confd
+        # Latest confd binaries are stored in automated builds of calico/confd.
+        # To get them, we create (but don't start) a container from that image.
+-       docker pull $(CONFD_CONTAINER_NAME)
++       #docker pull $(CONFD_CONTAINER_NAME)
+        docker create --name calico-confd $(CONFD_CONTAINER_NAME)
+        # Then we copy the files out of the container.  Since docker preserves
+        # mtimes on its copy, check the file really did appear, then touch it
 @@ -238,7 +238,7 @@ $(NODE_CONTAINER_BIN_DIR)/allocate-ipip-addr: dist/allocate-ipip-addr
  ## Build startup.go
  .PHONY: startup
@@ -335,6 +358,18 @@ Modify `calico_node/Makefile`
 
  dist/allocate-ipip-addr: $(ALLOCATE_IPIP_FILES) vendor
         mkdir -p dist
+@@ -320,11 +320,11 @@ certs/.certificates.created:
+        touch certs/.certificates.created
+
+ busybox.tar:
+-       docker pull busybox:latest
++       #docker pull busybox:latest
+        docker save --output busybox.tar busybox:latest
+
+ routereflector.tar:
+-       docker pull calico/routereflector:$(RR_VER)
++       #docker pull calico/routereflector:$(RR_VER)
+        docker save --output routereflector.tar calico/routereflector:$(RR_VER)
 
 ```
 
@@ -395,7 +430,7 @@ Build `calico/node`
    make calico/node
 ```
 
-##### 2.9 Start `calico/node`
+##### 2.10 Start `calico/node`
 
 1. First start `etcd` that is required by running `calico/node`
 
