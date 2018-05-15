@@ -245,7 +245,7 @@ Run `build.sh` to build 3 executable files (in `dist/`)
    cd $GOPATH/src/github.com/projectcalico/libnetwork-plugin
    git checkout v1.1.2
 ```
-Modify `Dockerfile` to change `FROM alpine:3.6` to `FROM s390x/alpine:3.6` and build
+Modify `Dockerfile` to change `FROM alpine` to `FROM s390x/alpine:3.6` and build
 
 ```shell
    make calico/libnetwork-plugin
