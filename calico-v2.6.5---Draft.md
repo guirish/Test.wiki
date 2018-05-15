@@ -282,6 +282,7 @@ Build docker image `calico/protoc`
 
 ```shell
    docker build -t calico/protoc .
+   docker tag calico/protoc calico/proto-s390x
 ```
 
 
