@@ -560,6 +560,97 @@ Check the output and confirm  that `calico/node` is  successfully started.
     docker tag calico/cni:latest quay.io/calico/cni:v1.11.2
     ```
 
+* Build `calico/routereflector`
+
+  ```shell
+  git clone https://github.com/projectcalico/routereflector.git $GOPATH/src/github.com/projectcalico/routereflector
+  cd $GOPATH/src/github.com/projectcalico/routereflector
+  git checkout v0.5.0
+  cp $GOPATH/src/github.com/projectcalico/bird/dist/* image/
+  docker tag calico/confd:v1.0.3 calico/confd:v1.0.0-beta1-4-g4619952
+  ```
+  
+  Modify `Dockerfile` as follows
+  
+  ```diff
+  @@ -14,7 +14,10 @@
+
+  # For details and docs - see https://github.com/phusion/baseimage-docker#getting_started
+
+  -FROM ubuntu:14.04
+  +FROM s390x/ubuntu:16.04
+  +
+  +RUN apt-get update && \
+  +       apt-get install -y python3-minimal
+
+  CMD ["/sbin/my_init"]
+
+  ```
+  
+  Modify `Makefile` as follows
+  
+  ```diff
+  @@ -23,7 +23,7 @@ dist/confd: dist
+        -docker rm -f calico-confd
+        # Latest confd binaries are stored in automated builds of calico/confd.
+        # To get them, we create (but don't start) a container from that image.
+  -     docker pull $(CONFD_CONTAINER_NAME)
+  +     # docker pull $(CONFD_CONTAINER_NAME)
+        docker create --name calico-confd $(CONFD_CONTAINER_NAME)
+        # Then we copy the files out of the container.  Since docker preserves
+        # mtimes on its copy, check the file really did appear, then touch it
+  ```
+  
+  Modify `image/install.sh` as follows
+  
+  ```diff
+  @@ -16,10 +16,6 @@ $minimal_apt_get_install apt-transport-https ca-certificates
+   # Install add-apt-repository
+   $minimal_apt_get_install software-properties-common
+
+  -# Find the list of packages just installed - these can be deleted later.
+  -grep -Fxvf  /tmp/base.txt <(dpkg -l | grep ^ii | sed 's_  _\t_g' | cut \
+  --f 2) >/tmp/add-apt.txt
+  -
+   # Add new repos and update again
+   LC_ALL=C.UTF-8 LANG=C.UTF-8 add-apt-repository -y ppa:cz.nic-labs/bird
+   apt-get update
+  @@ -29,8 +25,7 @@ apt-get update
+   # - packages required by felix
+   # - pip (which includes various setuptools package discovery).
+   $minimal_apt_get_install \
+  -        bird \
+  -        bird6
+  +        bird
+
+   # Create the config directory for confd
+   mkdir config
+  ```
+  
+  Modify `image/cleanup.sh` as follows
+  
+  ```diff
+  @@ -5,8 +5,6 @@ set -x
+   # Remove extra packages using dpkg rather than apt-get - this prevents us from
+   # deleting dependent packages that we still require.
+   # - Remove any temporary packages installed in the install.sh script.
+  -echo "Removing extra packages"
+  -cat /tmp/add-apt.txt | xargs xargs dpkg -r --force-depends
+
+   # Remove any other junk created during installation that is not required.
+   apt-get clean
+  
+  ```
+  
+  Build the routereflector 
+  
+  ```
+  cd $GOPATH/src/github.com/projectcalico/routereflector
+  make
+  docker tag calico/routereflector:latest calico/routereflector:v0.4.2
+  ```
+
+
 ### 3. Calico Integration
 
 #### 3. 1 [Calico with Docker](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Docker)
