@@ -650,6 +650,101 @@ Check the output and confirm  that `calico/node` is  successfully started.
   docker tag calico/routereflector:latest calico/routereflector:v0.4.2
   ```
 
+* Build `calico/dind`
+
+  ```
+  git clone https://github.com/projectcalico/dind $GOPATH/src/github.com/projectcalico/dind
+  cd $GOPATH/src/github.com/projectcalico/dind
+  ```
+  
+  Create `Dockerfile-s390x` with following content 
+  
+  ```
+  FROM s390x/docker:18.03.0-dind
+  MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
+
+  RUN apk add --update iptables ip6tables ipset iproute2 curl busybox-extras && \
+  echo 'hosts: files mdns4_minimal [NOTFOUND=return] dns mdns4' >> /etc/nsswitch.conf && \
+  rm -rf /var/cache/apk/*
+  ```
+  
+  Build the dind
+  
+  ```
+  docker build -t calico/dind -f Dockerfile-s390x .
+  ```
+  
+* Build `calico/test`
+
+  ```
+  cd $GOPATH/src/github.com/projectcalico/calico/calico_node/calico_test/
+  mkdir pkg
+  cp $GOPATH/src/github.com/projectcalico/etcd/bin/etcd-v3.3.1-linux-s390x.tar.gz pkg
+  ```
+  
+  Modify the `Dockerfile.calico_test` as follows
+  
+  ```diff
+  @@ -32,7 +32,7 @@
+  # - eliminate most isolation, (--uts=host --pid=host --net=host --privileged)
+  # - volume mount your ST source code
+  # - run 'nosetests'
+  -FROM docker:1.13.0
+  +FROM s390x/docker:18.03.0
+  MAINTAINER Tom Denham <tom@projectcalico.org>
+
+  # Running STs in this container requires that it has all dependencies installed
+  @@ -45,11 +45,13 @@ RUN apk add --update python python-dev py2-pip py-setuptools openssl-dev libffi-
+  COPY requirements.txt /requirements.txt
+  RUN pip install -r /requirements.txt
+
+  +RUN apk update \
+  +&&   apk add ca-certificates wget \
+  +&&   update-ca-certificates
+  +
+  # Install etcdctl
+  -RUN wget https://github.com/coreos/etcd/releases/download/v2.3.3/etcd-v2.3.3-linux-amd64.tar.gz && \
+  -    tar -xzf etcd-v2.3.3-linux-amd64.tar.gz && \
+  -    cd etcd-v2.3.3-linux-amd64 && \
+  -    ln -s etcdctl /usr/local/bin/
+  +COPY pkg /pkg/
+  +RUN tar -xzf pkg/etcd-v3.3.1-linux-s390x.tar.gz -C /usr/local/bin/
+
+  # The container is used by mounting the code-under-test to /code
+  WORKDIR /code/
+
+  ```
+
+* Run the test cases
+
+  ```shell
+  cd $GOPATH/src/github.com/projectcalico/calico/calico_node
+  cp dist/calicoctl dist/calicoctl-v1.0.2
+  docker pull s390x/busybox
+  docker tag s390x/busybox busybox
+  docker pull s390x/nginx
+  docker tag s390x/nginx nginx
+  docker tag calico/routereflector calico/routereflector:v0.4.2
+  docker tag calico/cni-s390x calico/cni:v1.11.2
+  ```
+  
+  Modify `workload/Dockerfile`
+  
+  ```diff
+  @@ -1,4 +1,4 @@
+  -FROM alpine:3.4
+  +FROM s390x/alpine:3.6
+  RUN apk add --no-cache \
+     python \
+     netcat-openbsd
+  ```
+  
+  Run test cases
+  
+  ```
+  make st
+  ```
+
 
 ### 3. Calico Integration
 
