@@ -566,7 +566,8 @@ Check the output and confirm  that `calico/node` is  successfully started.
   ```shell
   git clone https://github.com/projectcalico/bird.git $GOPATH/src/github.com/projectcalico/routereflector
   cd $GOPATH/src/github.com/projectcalico/routereflector
-  git checkout rr_v0.4.2
+  git checkout rr-v0.4.2
+  cd build_routereflector/
   cp $GOPATH/src/github.com/projectcalico/bird/dist/* image/
   docker tag calico/confd calico/confd:v1.0.0-beta1-4-g4619952
   ```
@@ -588,20 +589,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
 
   ```
   
-  Modify `Makefile` as follows
-  
-  ```diff
-  @@ -23,7 +23,7 @@ dist/confd: dist
-        -docker rm -f calico-confd
-        # Latest confd binaries are stored in automated builds of calico/confd.
-        # To get them, we create (but don't start) a container from that image.
-  -     docker pull $(CONFD_CONTAINER_NAME)
-  +     # docker pull $(CONFD_CONTAINER_NAME)
-        docker create --name calico-confd $(CONFD_CONTAINER_NAME)
-        # Then we copy the files out of the container.  Since docker preserves
-        # mtimes on its copy, check the file really did appear, then touch it
-  ```
-  
+
   Modify `image/install.sh` as follows
   
   ```diff
@@ -646,7 +634,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   Build the routereflector 
   
   ```
-  cd $GOPATH/src/github.com/projectcalico/routereflector
+  cd $GOPATH/src/github.com/projectcalico/routereflector/build_routereflector/
   make
   docker tag calico/routereflector:latest calico/routereflector:v0.4.2
   ```
