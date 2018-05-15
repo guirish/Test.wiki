@@ -473,7 +473,7 @@ Build `calico/node`
    cd $GOPATH/src/github.com/projectcalico/calico/calico_node
    make dist/calicoctl
    mkdir filesystem/bin
-   cp $GOPATH/src/github.com/projectcalico/bird/dist/* filesystem/bin
+   cp $GOPATH/src/github.com/projectcalico/bird/dist/amd64/* filesystem/bin
    cp $GOPATH/src/github.com/projectcalico/confd/bin/confd filesystem/bin
    cp $GOPATH/src/github.com/projectcalico/libnetwork-plugin/dist/libnetwork-plugin filesystem/bin
    cp $GOPATH/src/github.com/projectcalico/felix/bin/calico-felix filesystem/bin
