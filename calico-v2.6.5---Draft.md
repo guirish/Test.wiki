@@ -726,7 +726,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   docker pull s390x/nginx
   docker tag s390x/nginx nginx
   docker tag calico/routereflector calico/routereflector:v0.4.2
-  docker tag calico/cni-s390x calico/cni:v1.11.2
+  docker tag calico/cni calico/cni:v1.11.2
   ```
   
   Modify `workload/Dockerfile`
