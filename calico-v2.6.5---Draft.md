@@ -568,7 +568,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   cd $GOPATH/src/github.com/projectcalico/routereflector
   git checkout v0.5.0
   cp $GOPATH/src/github.com/projectcalico/bird/dist/* image/
-  docker tag calico/confd:v1.0.3 calico/confd:v1.0.0-beta1-4-g4619952
+  docker tag calico/confd calico/confd:v1.0.0-beta1-4-g4619952
   ```
   
   Modify `Dockerfile` as follows
