@@ -215,7 +215,17 @@ Build the `calico/ctl` image
    cd $GOPATH/src/github.com/projectcalico/bird
    git checkout v0.3.2
 ```
-Modify `Dockerfile` to change `FROM alpine:latest` to `FROM s390x/alpine:3.6`
+
+* Create `Dockerfile-s390x` with following content
+  ```bash
+  FROM s390x/alpine:3.6
+  MAINTAINER Tom Denham <tom@projectcalico.org>
+
+  RUN apk update
+  RUN apk add alpine-sdk linux-headers autoconf flex bison ncurses-dev readline-dev
+
+  WORKDIR /code
+  ```
 
 * Modify `build.sh` as follows
    ```diff
