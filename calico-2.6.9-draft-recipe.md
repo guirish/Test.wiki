@@ -217,11 +217,25 @@ Build the `calico/ctl` image
 ```
 Modify `Dockerfile` to change `FROM alpine:latest` to `FROM s390x/alpine:3.6`
 
-Run `build.sh` to build 3 executable files (in `dist/`)
+* Modify `build.sh` as follows
+   ```diff
+   @@ -14,6 +14,10 @@ if [ $ARCH = ppc64le ]; then
+        ARCHTAG=-ppc64le
+   fi
 
-```shell
-   ./build.sh
-```
+   +if [ $ARCH = s390x ]; then
+   +        ARCHTAG=-s390x
+   +fi
+   +
+   DIST=dist/$ARCH
+
+   docker build -t birdbuild$ARCHTAG -f Dockerfile$ARCHTAG .
+   ```
+
+* Run `build.sh` to build 3 executable files (in `dist/s390x/`)
+  ```shell
+  ARCH=s390x ./build.sh
+  ```
 
 ##### 2.4 Build `confd`
 
@@ -282,7 +296,7 @@ Build docker image `calico/protoc`
 
 ```shell
    docker build -t calico/protoc .
-   docker tag calico/protoc calico/proto-s390x
+   docker tag calico/protoc calico/protoc-s390x
 ```
 
 
@@ -473,7 +487,7 @@ Build `calico/node`
    cd $GOPATH/src/github.com/projectcalico/calico/calico_node
    make dist/calicoctl
    mkdir filesystem/bin
-   cp $GOPATH/src/github.com/projectcalico/bird/dist/amd64/* filesystem/bin
+   cp $GOPATH/src/github.com/projectcalico/bird/dist/s390x/* filesystem/bin
    cp $GOPATH/src/github.com/projectcalico/confd/bin/confd filesystem/bin
    cp $GOPATH/src/github.com/projectcalico/libnetwork-plugin/dist/libnetwork-plugin filesystem/bin
    cp $GOPATH/src/github.com/projectcalico/felix/bin/calico-felix filesystem/bin
