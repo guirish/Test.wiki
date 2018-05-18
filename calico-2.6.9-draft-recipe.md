@@ -577,9 +577,31 @@ Check the output and confirm  that `calico/node` is  successfully started.
     ```
     
 	Modify `Dockerfile` to change `FROM busybox` to `FROM s390x/busybox`
-    
-    Then build CNI binaries and image
-    ```
+ 
+  Modify `Makefile` as follows
+   ```diff
+   @@ -1,4 +1,4 @@
+   -FROM busybox
+   +FROM s390x/busybox
+
+    LABEL maintainer "Tom Denham <tom@tigera.io>"
+
+   diff --git a/Makefile b/Makefile
+   index 2a6b29a..9266093 100644
+   --- a/Makefile
+   +++ b/Makefile
+   @@ -111,7 +111,7 @@ fetch-cni-bins: dist/flannel dist/loopback dist/host-local dist/portmap
+
+    dist/flannel dist/loopback dist/host-local dist/portmap:
+           mkdir -p dist
+   -       $(CURL) -L --retry 5 https://github.com/containernetworking/plugins/releases/download/$(CNI_VERSION)/cni-plugins-amd64-$(CNI_VERSION).tgz | tar -xz -C dist ./flannel ./loopback ./host-local ./portmap
+   +       $(CURL) -L --retry 5 https://github.com/containernetworking/plugins/releases/download/$(CNI_VERSION)/cni-plugins-s390x-$(CNI_VERSION).tgz | tar -xz -C dist ./flannel ./loopback ./host-local ./portmap
+
+    # Useful for CI but currently slow for local development because the
+    # .go-pkg-cache can't be used (since tests run as root)
+   ```   
+       Then build CNI binaries and image
+       ```
     make docker-image
     sudo cp dist/* /opt/cni/bin
     docker tag calico/cni:latest quay.io/calico/cni:v1.11.5
