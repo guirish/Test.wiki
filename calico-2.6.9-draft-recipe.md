@@ -575,19 +575,10 @@ Check the output and confirm  that `calico/node` is  successfully started.
     git checkout v1.11.5
     mkdir dist
     ```
+* Modify `Dockerfile` to change `FROM busybox` to `FROM s390x/busybox`
     
-  Modify `Dockerfile` as follows
+  Modify `Makefile` as follows
    ```diff
-   @@ -1,4 +1,4 @@
-   -FROM busybox
-   +FROM s390x/busybox
-
-    LABEL maintainer "Tom Denham <tom@tigera.io>"
-
-   diff --git a/Makefile b/Makefile
-   index 2a6b29a..9266093 100644
-   --- a/Makefile
-   +++ b/Makefile
    @@ -111,7 +111,7 @@ fetch-cni-bins: dist/flannel dist/loopback dist/host-local dist/portmap
 
     dist/flannel dist/loopback dist/host-local dist/portmap:
