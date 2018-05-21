@@ -576,9 +576,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
     mkdir dist
     ```
     
-	Modify `Dockerfile` to change `FROM busybox` to `FROM s390x/busybox`
- 
-  Modify `Makefile` as follows
+  Modify `Dockerfile` as follows
    ```diff
    @@ -1,4 +1,4 @@
    -FROM busybox
@@ -600,8 +598,10 @@ Check the output and confirm  that `calico/node` is  successfully started.
     # Useful for CI but currently slow for local development because the
     # .go-pkg-cache can't be used (since tests run as root)
    ```   
-       Then build CNI binaries and image
-       ```
+
+  Then build CNI binaries and image
+
+    ```
     make docker-image
     sudo cp dist/* /opt/cni/bin
     docker tag calico/cni:latest quay.io/calico/cni:v1.11.5
