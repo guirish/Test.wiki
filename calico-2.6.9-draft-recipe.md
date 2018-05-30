@@ -688,7 +688,8 @@ Check the output and confirm  that `calico/node` is  successfully started.
   +apt-get install -y python3
 
    # Create the config directory for confd
-   mkdir config  ```
+   mkdir config  
+   ```
   
   Modify `image/cleanup.sh` as follows
   
