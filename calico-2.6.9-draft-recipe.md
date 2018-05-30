@@ -446,6 +446,29 @@ Modify `calico_node/Makefile`
 +       #docker pull calico/routereflector:$(RR_VER)
         docker save --output routereflector.tar calico/routereflector:$(RR_VER)
 
+ workload.tar:
+@@ -639,17 +639,17 @@ $(RELEASE_DIR_IMAGES)/calico-node.tar:
+
+ $(RELEASE_DIR_IMAGES)/calico-typha.tar:
+        mkdir -p $(RELEASE_DIR_IMAGES)
+-       docker pull calico/typha:$(TYPHA_VER)
++       #docker pull calico/typha:$(TYPHA_VER)
+        docker save --output $@ calico/typha:$(TYPHA_VER)
+
+ $(RELEASE_DIR_IMAGES)/calico-cni.tar:
+        mkdir -p $(RELEASE_DIR_IMAGES)
+-       docker pull calico/cni:$(CNI_VER)
++       #docker pull calico/cni:$(CNI_VER)
+        docker save --output $@ calico/cni:$(CNI_VER)
+
+ $(RELEASE_DIR_IMAGES)/calico-kube-controllers.tar:
+        mkdir -p $(RELEASE_DIR_IMAGES)
+-       docker pull calico/kube-controllers:$(KUBE_CONTROLLERS_VER)
++       #docker pull calico/kube-controllers:$(KUBE_CONTROLLERS_VER)
+        docker save --output $@ calico/kube-controllers:$(KUBE_CONTROLLERS_VER)
+
+ $(RELEASE_DIR_BIN)/%:
+
 ```
 
 Modify `calico_node/Dockerfile`
@@ -606,6 +629,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   git checkout rr-v0.4.2
   cd build_routereflector/
   cp $GOPATH/src/github.com/projectcalico/bird/dist/s390x/* image/
+  cp $GOPATH/src/github.com/projectcalico/confd/bin/confd  image/
   docker tag calico/confd calico/confd:v1.0.0-beta1-4-g4619952
   ```
   
@@ -630,28 +654,41 @@ Check the output and confirm  that `calico/node` is  successfully started.
   Modify `image/install.sh` as follows
   
   ```diff
-  @@ -16,10 +16,6 @@ $minimal_apt_get_install apt-transport-https ca-certificates
-   # Install add-apt-repository
-   $minimal_apt_get_install software-properties-common
+  @@ -19,25 +19,23 @@ $minimal_apt_get_install software-properties-common
+   # Install curl, needed below for manual BIRD install.
+   $minimal_apt_get_install curl
 
   -# Find the list of packages just installed - these can be deleted later.
   -grep -Fxvf  /tmp/base.txt <(dpkg -l | grep ^ii | sed 's_  _\t_g' | cut \
   --f 2) >/tmp/add-apt.txt
   -
-   # Add new repos and update again
-   LC_ALL=C.UTF-8 LANG=C.UTF-8 add-apt-repository -y ppa:cz.nic-labs/bird
-   apt-get update
-  @@ -29,8 +25,7 @@ apt-get update
+  -# Add new repos and update again
+  -LC_ALL=C.UTF-8 LANG=C.UTF-8 add-apt-repository -y ppa:cz.nic-labs/bird
+  -apt-get update
+
+   # Install packages that should not be removed in the cleanup processing.
+   # - bird and bird6
    # - packages required by felix
    # - pip (which includes various setuptools package discovery).
    $minimal_apt_get_install \
   -        bird \
   -        bird6
   +        bird
+  +
+  +cp build/bir* /usr/sbin/
+
+   # Install Confd
+  -curl -L https://github.com/projectcalico/confd/releases/download/v0.12.1-calico-0.4.3/confd -o confd
+  -chmod +x confd
+  +#curl -L https://github.com/projectcalico/confd/releases/download/v0.12.1-calico-0.4.3/confd -o confd
+  +#chmod +x confd
+  +cp build/confd /
+  +chmod +x /confd
+  +
+  +apt-get install -y python3
 
    # Create the config directory for confd
-   mkdir config
-  ```
+   mkdir config  ```
   
   Modify `image/cleanup.sh` as follows
   
