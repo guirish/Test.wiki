@@ -265,6 +265,7 @@ Build the `calico/ctl` image
 ##### 2.5 Build `libnetwork-plugin`
 ```shell
    docker tag calico/go-build:latest calico/go-build:v0.9
+   docker tag calico/go-build:latest calico/go-build:v0.12
    git clone https://github.com/projectcalico/libnetwork-plugin $GOPATH/src/github.com/projectcalico/libnetwork-plugin
    cd $GOPATH/src/github.com/projectcalico/libnetwork-plugin
    git checkout v1.1.3
