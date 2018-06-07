@@ -270,10 +270,35 @@ Build the `calico/ctl` image
    cd $GOPATH/src/github.com/projectcalico/libnetwork-plugin
    git checkout v1.1.3
 ```
-Modify `Dockerfile` to change `FROM alpine` to `FROM s390x/alpine:3.6` and build
+* Create `Dockerfile-s390x` with following content
+  ```bash
+  FROM s390x/alpine:3.6
+  MAINTAINER Tom Denham <tom@projectcalico.org>
+  ADD dist/s390x/libnetwork-plugin /libnetwork-plugin
+  ENTRYPOINT ["/libnetwork-plugin"]
+  ```
 
+* Modify `Makefile` as follows
+   ```diff
+   @@ -17,6 +17,13 @@ ifeq ($(ARCH),ppc64le)
+           DIND_IMAGE?=ppc64le/docker:dind
+    endif
+
+   +ifeq ($(ARCH),s390x)
+   +        ARCHTAG:=-s390x
+   +        GO_BUILD_VER?=latest
+   +        BUSYBOX_IMAGE?=s390x/busybox:latest
+   +        DIND_IMAGE?=s390x/docker:dind
+   +endif
+   +
+    # Disable make's implicit rules, which are not useful for golang, and slow down the build
+    # considerably.
+    .SUFFIXES:
+   ```
+
+* Build libnetwork-plugin binary and image
 ```shell
-   make calico/libnetwork-plugin
+   make calico/libnetwork-plugin-s390x
 ```
 
 
@@ -523,7 +548,7 @@ Build `calico/node`
    mkdir filesystem/bin
    cp $GOPATH/src/github.com/projectcalico/bird/dist/s390x/* filesystem/bin
    cp $GOPATH/src/github.com/projectcalico/confd/bin/confd filesystem/bin
-   cp $GOPATH/src/github.com/projectcalico/libnetwork-plugin/dist/libnetwork-plugin filesystem/bin
+   cp $GOPATH/src/github.com/projectcalico/libnetwork-plugin/dist/s390x/libnetwork-plugin filesystem/bin
    cp $GOPATH/src/github.com/projectcalico/felix/bin/calico-felix filesystem/bin
    cp $GOPATH/src/github.com/projectcalico/calico-bgp-daemon/dist/* filesystem/bin
    make calico/node
