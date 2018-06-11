@@ -298,7 +298,7 @@ Build the `calico/ctl` image
 
 * Build libnetwork-plugin binary and image
 ```shell
-   make calico/libnetwork-plugin-s390x
+   ARCH=s390x make calico/libnetwork-plugin-s390x
 ```
 
 
