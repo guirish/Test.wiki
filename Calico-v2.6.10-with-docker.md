@@ -3,12 +3,12 @@
 Calico implements a Docker network plugin that can be used to provide routing and advanced network policy for Docker containers.
 
 *    RHEL (7.3, 7.4, 7.5)
-*    Ubuntu (16.04, 17.04)
+*    Ubuntu (16.04, 18.04)
 *    SLES 12 SP3
 
 ### 1. Build Calico basic components
 
-Instructions for building the basic Calico components, which include  `calicoctl` and `calico/node` can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico)
+Instructions for building the basic Calico components, which include  `calicoctl` and `calico/node` can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-v2.6.x)
 
 ### 2. Run Calico with docker
 After building `calictoctl` and `calico/node`, it is ready to run `Calico with docker`. Please refer the details to [Getting Started with Calico](http://docs.projectcalico.org/v2.6/getting-started/docker/), which contains follows:
