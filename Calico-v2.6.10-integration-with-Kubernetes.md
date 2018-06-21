@@ -114,7 +114,7 @@ Once you have all necessary components built on z systems, you can
   sudo ETCD_ENDPOINTS=http://<ETCD_IP>:<ETCD_PORT> calicoctl node run --node-image=quay.io/calico/node:v2.6.10
   ```
 
-  This assumes you already have `calicoctl` built from the [basic calico building instruction](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico) and its location is in your `PATH` environment variable.
+  This assumes you already have `calicoctl` built from the [basic calico building instruction](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-v2.6.x) and its location is in your `PATH` environment variable.
 
 
 * Configure and run your Kubernetes following [here](https://docs.projectcalico.org/v2.6/getting-started/kubernetes/installation/hosted/hosted)
