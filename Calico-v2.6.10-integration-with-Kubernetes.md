@@ -13,7 +13,7 @@ _**General Notes:**_
 
 ### 1. Build Calico basic components
 
-Instructions for building the basic Calico components, which includes `calicoctl` and `calico/node` can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico)
+Instructions for building the basic Calico components, which includes `calicoctl` and `calico/node` can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-v2.6.x)
 
 ### 2. Build Kubernetes Support
 #### 2.1. Install Calico CNI plugins
