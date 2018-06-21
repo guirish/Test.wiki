@@ -4,7 +4,7 @@ Calico implements a Docker network plugin that can be used to provide routing an
 
 *    RHEL (7.3, 7.4, 7.5)
 *    Ubuntu (16.04, 17.04)
-*    SLES 12 SP2
+*    SLES 12 SP3
 
 ### 1. Build Calico basic components
 
