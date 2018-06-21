@@ -4,7 +4,7 @@ The instructions specify the steps to build `Calico` version [v2.6.10](http://do
 
 *    RHEL (7.3, 7.4, 7.5)
 *    Ubuntu (16.04, 18.04)
-*    SLES (12 SP2, 12 SP3)
+*    SLES  12 SP3
 
 
 _**General Notes:**_
@@ -15,21 +15,22 @@ _**General Notes:**_
 ### Prerequisites
   * Go
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go).
-  * Docker -- Instructions for install Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html)
+  * Docker -- Instructions for install Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html) (Docker-ce versions 17.06 - 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238). 
+Use Docker-ce version 18.03 and above or if you need to use an older version of docker, use 17.05 and below)
   * etcd  -- Instructions for building etcd can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-etcd)
 ### Building Calico
 ### 1. Install the system dependencies
 
-* RHEL (7.3, 7.4)
+* RHEL (7.3, 7.4, 7.5)
    ```shell
    sudo yum install curl git wget tar gcc glibc-static.s390x make
    ```
-* SLES (12 SP2, 12 SP3)
+* SLES 12 SP3
    ```shell
    sudo zypper install curl git wget tar gcc glibc-static.s390x make
    ```
 
-* Ubuntu (16.04, 17.10, 18.04)
+* Ubuntu (16.04, 18.04)
    ```shell
    sudo apt-get update
    sudo apt-get install git curl tar gcc wget make
@@ -760,7 +761,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
   Create `Dockerfile-s390x` with following content 
   
   ```
-  FROM s390x/docker:18.03.0-dind
+  FROM s390x/docker:17-dind
   MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
 
   RUN apk update && apk add --update iptables ip6tables ipset iproute2 curl busybox-extras && \
