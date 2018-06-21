@@ -635,7 +635,7 @@ Check the output and confirm  that `calico/node` is  successfully started.
    git checkout v1.11.6
    mkdir dist
    ```
-* Modify `Dockerfile` to change `FROM busybox` to `FROM s390x/busybox`
+   Modify `Dockerfile` to change `FROM busybox` to `FROM s390x/busybox`
     
    Modify `Makefile` as follows
    ```diff
