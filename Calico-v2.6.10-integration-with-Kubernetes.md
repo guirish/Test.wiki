@@ -128,5 +128,5 @@ The demos of the simple usage of calico with Kubernetes can be found at
 * [Star policy demo](http://docs.projectcalico.org/v2.6/getting-started/kubernetes/tutorials/stars-policy/)
 * [Advanced policy demo](http://docs.projectcalico.org/v2.6/getting-started/kubernetes/tutorials/advanced-policy)
 
-So far the Simple policy demo has been verified on s390x with Kubernetes v1.9.3, when the porting was conducted. Also note that all images (e.g., nginx, busybox) used in the demo should be s390x compatible. Images pulled directly from the Internet can be used for x86 only, using them on Linux on z will lead to errors.
+So far the Simple policy demo has been verified on s390x with Kubernetes v1.9.3 and above, when the porting was conducted. Also note that all images (e.g., nginx, busybox) used in the demo should be s390x compatible. Images pulled directly from the Internet can be used for x86 only, using them on Linux on z will lead to errors.
  
