@@ -220,7 +220,7 @@ Use Docker-ce version 18.03 and above or if you need to use an older version of 
 * Create `Dockerfile-s390x` with following content
    ```bash
    FROM s390x/alpine:3.6
-   MAINTAINER Tom Denham <tom@projectcalico.org>
+   MAINTAINER LoZ Open Source Ecosystem (https://www.ibm.com/developerworks/community/groups/community/lozopensource)
 
    RUN apk update
    RUN apk add alpine-sdk linux-headers autoconf flex bison ncurses-dev readline-dev
