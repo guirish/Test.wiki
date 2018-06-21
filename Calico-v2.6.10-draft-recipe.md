@@ -849,10 +849,10 @@ Check the output and confirm  that `calico/node` is  successfully started.
 
 ### 3. Calico Integration
 
-#### 3. 1 [Calico with Docker](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Docker)
-#### 3. 2 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Kubernetes)
-#### 3. 3 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Host-Protection)
-#### 3. 4 [Calico with Mesos](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-with-Mesos)
+#### 3. 1 [Calico with Docker](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-v2.6.x-with-Docker)
+#### 3. 2 [Calico with Kubernetes](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-v2.6.x-with-Kubernetes)
+#### 3. 3 [Calico with Host Protection](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-v2.6.x-with-Host-Protection)
+#### 3. 4 [Calico with Mesos](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-v2.6.x-with-Mesos)
 
 
 ### References:
