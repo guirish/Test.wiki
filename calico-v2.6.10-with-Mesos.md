@@ -24,10 +24,8 @@ Instructions for building the basic Calico components that include `calicoctl` a
 
 ### 2. Run Calico with Mesos
 
-1. Start `calico/node` by following the [instruction](http://docs.projectcalico.org/v2.6/getting-started/mesos/installation/integration)
 
-
-2. Run Mesos and Marathon
+1. Run Mesos and Marathon
 
 Refer to the Mesos [document](http://mesos.apache.org/getting-started/)  and  Marathon [document](https://mesosphere.github.io/marathon/docs/)
 for details of starting `Mesos master`, `Mesos agent` and `Marathon`
@@ -48,10 +46,18 @@ Start `Mesos agent` on each node:
 ```shell
 mesos-slave --master=zk://<zookeeper_host>:2181/mesos --log_dir=/tmp/slave --containerizers=mesos,docker --hostname=<host> --image_providers=docker --ip=<host_IP> --isolation=filesystem/linux,docker/runtime  --work_dir=/var/lib/mesos
 ```
-  3. WebUI:
+Start `Marathon` on each node:
+```shell
+marathon --master zk://<zookeeper_host>:2181,<zookeeper_host>:2181/mesos --zk zk://<zookeeper_host>:2181,<zookeeper_host>:2181/marathon
+```
+
+  2. WebUI:
 
 Open "http://\<ip_mesos_master\>:5050"  and  "http://\<ip_marathon\>:8080" in your browser respectively
 
+  3. Requirements for Calico with Mesos [check here](https://docs.projectcalico.org/v2.6/getting-started/mesos/installation/prerequisites)
+
+  4. Start `calico/node` by following the [instruction](http://docs.projectcalico.org/v2.6/getting-started/mesos/installation/integration)
 
 
 ### 3. Usage samples
