@@ -17,7 +17,7 @@ _**General Notes:**_
   * Marathon -- Instructions for building Marathon  can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Marathon)
 ### 1. Build Calico basic components
 
-Instructions for building the basic Calico components that include `calicoctl` and `calico/node` can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-v2.6.x)
+Instructions for building the basic Calico components that include `calicoctl` and `calico/node` can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Calico-2.x)
 
 
 
