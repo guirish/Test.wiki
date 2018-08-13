@@ -1,6 +1,6 @@
 # Integrating Istio with Kubernetes
 
-The instructions provided below specify the steps to integrate 1.0.0 with Kubernetes on Linux on IBM Z for following distribution:
+Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. The instructions provided below specify the steps to integrate Istio(v1.0.0) with Kubernetes on Linux on IBM Z for following distribution::
 
 *    Ubuntu (16.04, 18.04)
 
@@ -10,13 +10,15 @@ _**General Notes:**_
 
 ### Prerequisites:
 * Istioctl and its associated binaries -- Instructions for building can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Istio)
-* Docker -- Instructions to install Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html) (Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.)
+* Docker -- Instructions for installation of Docker for Ubuntu (16.04, 18.04) can be found [here](https://docs.docker.com/install/linux/docker-ce/ubuntu/#install-using-the-repository).
 
-### Step 1: Build Istio component Images
+_**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](https://github.com/docker/for-linux/issues/238) on IBM Z. This has been fixed in version 18.03, refer to docker release [link](https://github.com/docker/docker-ce/releases) for most up to date information on which another version might contain this fix.
+
+### 1. Build Istio component Images
 #### 1.1) Set below env variables:
 
 ```
-export GOPATH=/<Directory mapped as per Istio $GOPATH>/
+export GOPATH=/<Directory mapped as per $GOPATH from Istio build steps>/
 export PATH=$PATH:$GOPATH/bin
 ```
 #### 1.2) Build prometheus/statsd-exporter image
