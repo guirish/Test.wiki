@@ -1,6 +1,6 @@
 # Integrating Istio with Kubernetes
 
-Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. The instructions provided below specify the steps to integrate Istio(v1.0.0) with Kubernetes on Linux on IBM Z for following distribution::
+Istio is used as an open platform to connect, manage, and secure microservices in kubernetes cluster across the cloud. The DRAFT instructions provided below specify the steps to integrate Istio(v1.0.0) with Kubernetes on Linux on IBM Z for following distribution:
 
 *    Ubuntu (16.04, 18.04)
 
@@ -222,11 +222,19 @@ Dockerfiles to Modify:
      security/docker/Dockerfile.citadel-test
   ```
 
+* On Ubuntu 16.04
   ```diff
   -FROM ubuntu:xenial
   +FROM s390x/ubuntu:16.04
   ```
-  
+ 
+* On Ubuntu 18.04
+  ```diff
+  -FROM ubuntu:xenial
+  +FROM s390x/ubuntu:18.04
+  ```
+
+ 
 #### 1.7) Build istionightly/base_debug image
  
   ```
