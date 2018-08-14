@@ -222,13 +222,13 @@ Dockerfiles to Modify:
      security/docker/Dockerfile.citadel-test
   ```
 
-* On Ubuntu 16.04
+  * On Ubuntu 16.04
   ```diff
   -FROM ubuntu:xenial
   +FROM s390x/ubuntu:16.04
   ```
  
-* On Ubuntu 18.04
+  * On Ubuntu 18.04
   ```diff
   -FROM ubuntu:xenial
   +FROM s390x/ubuntu:18.04
