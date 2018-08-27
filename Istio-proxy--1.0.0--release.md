@@ -103,7 +103,7 @@ _**General Notes:**_
     export PATH=/usr/lib/go-1.10/bin:$PATH	
 	```   
 	
-    * (RHEL, SLES and Ubuntu 18.04)
+    * (RHEL, SLES and Ubuntu 16.04)
     ```  
 	cd /<source_root>/
 	wget https://storage.googleapis.com/golang/go1.10.1.linux-s390x.tar.gz
