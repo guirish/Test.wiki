@@ -41,7 +41,7 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
    apt-get install -y pkg-config zip gcc g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl openjdk-8-jdk libcurl3-dev bzip2  
   ```
   
-* Install Go - v1.10 
+* Install Go - v1.10.1 
     * Ubuntu 18.04
       ```  
       sudo apt-get install -y golang-1.10
@@ -203,14 +203,14 @@ _**Note:**_ Docker-ce versions between 17.06 and 18.02 have a known [issue](http
 
  _**Note:**_ 
 
-* Below Test Case is currently failing 
-   *   mixer/test/spybackend
-
-* Below Test Cases fail on x86 too:
-    *   mixer/pkg/config/store   
+* Below Test Case is currently failing: 
+    *   mixer/test/spybackend
     *   mixer/test/client/istio_authn_origin_jwt_bound_origin  
     *   mixer/test/client/istio_authn_origin_jwt_bound_peer  
     *   mixer/test/client/istio_authn_peer_jwt_bound_peer  
+
+* Below Test Cases fail on x86 too:
+    *   mixer/pkg/config/store   
 
 ## Step 4: Istio Integration 
       
