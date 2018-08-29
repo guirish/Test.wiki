@@ -95,7 +95,7 @@ _**General Notes:**_
 	sudo ln -sf /usr/bin/gcc /usr/bin/cc		
 	```
 		
-* Install Go - v1.10 
+* Install Go - v1.10.1 
     * Ubuntu 18.04
       ```  
       sudo apt-get install -y golang-1.10
@@ -275,7 +275,7 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
 
     * Edit file `/<source_root>/proxy/Makefile` as:  
   
-        * On RHEL, SLES and Ubuntu 16.04  
+        * On Ubuntu 16.04  and RHEL   
     
         ```diff    
         @@ -24,7 +24,7 @@    
@@ -303,6 +303,20 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
         build_envoy:	 
         ```  
 
+		* On SLES 12 SP3 
+	   
+        ```diff     
+        @@ -24,7 +24,7 @@ HUB ?=  
+        TAG ?=  
+
+        build:  
+        -       @bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) //...  
+        +       @bazel $(BAZEL_STARTUP_ARGS) build -c opt  --copt "-DENVOY_IGNORE_GLIBCXX_USE_CXX11_ABI_ERROR=1" $(BAZEL_BUILD_ARGS) //...   
+			
+
+        # Build only envoy - fast  
+        build_envoy:    
+        ```  
 	
     * Build Proxy   
 	
