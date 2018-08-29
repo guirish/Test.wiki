@@ -3,7 +3,7 @@
 The DRAFT instructions provided below specify the steps to build [Istio Proxy](https://github.com/istio/proxy) version 1.0.0 on Linux on IBM Z for following distributions:
 
 * RHEL (7.3, 7.4, 7.5)
-* SLES 12 SP
+* SLES 12 SP3
 * Ubuntu (16.04, 18.04)
 
 _**General Notes:**_ 	 
@@ -14,41 +14,41 @@ _**General Notes:**_
 ## Step 1: Install dependencies
 * RHEL (7.3, 7.4, 7.5)  
     ```
-    sudo yum install -y git java-1.8.0-openjdk java-1.8.0-openjdk-devel zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel bzip2 make
+    sudo yum install -y git tar java-1.8.0-openjdk java-1.8.0-openjdk-devel zip gcc-c++ unzip python libtool automake cmake golang curl wget gcc vim patch binutils-devel bzip2 make
 	```
 
     * Build GCC 6.3.0:  
 
-    ```bash
-    cd /<source_root>/
-    wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.3.0/gcc-6.3.0.tar.gz  
-    tar -xvzf gcc-6.3.0.tar.gz  
-    cd gcc-6.3.0/  
-    ./contrib/download_prerequisites  
-    cd /<source_root>/  
-    mkdir gcc_build  
-    cd gcc_build/  
-    ../gcc-6.3.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib  
-    make  
-    sudo make install  
-    export PATH=/opt/gcc/bin:$PATH  
-    sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
-    export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
-    export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include
-    sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.22 /lib64/libstdc++.so.6
-    export LD_LIBRARY_PATH='/opt/gcc/$LIB'
-    ```	
+      ```bash
+      cd /<source_root>/
+      wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.3.0/gcc-6.3.0.tar.gz  
+      tar -xvzf gcc-6.3.0.tar.gz  
+      cd gcc-6.3.0/  
+      ./contrib/download_prerequisites  
+      cd /<source_root>/  
+      mkdir gcc_build  
+      cd gcc_build/  
+      ../gcc-6.3.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib  
+      make  
+      sudo make install  
+      export PATH=/opt/gcc/bin:$PATH  
+      sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
+      export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
+      export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include
+      sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.22 /lib64/libstdc++.so.6
+      export LD_LIBRARY_PATH='/opt/gcc/$LIB'
+      ```	
 
     * Build Cmake 3.7.2:  
 
-    ```bash
-    cd /<source_root>
-    wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
-    tar xzf cmake-3.7.2.tar.gz
-    cd cmake-3.7.2
-    ./configure --prefix=/usr/local
-    make && sudo make install
-    ```
+      ```bash
+      cd /<source_root>
+      wget https://cmake.org/files/v3.7/cmake-3.7.2.tar.gz
+      tar xzf cmake-3.7.2.tar.gz
+      cd cmake-3.7.2
+      ./configure --prefix=/usr/local
+      make && sudo make install
+      ```
 
 * SLES 12 SP3  
     ```
@@ -64,27 +64,26 @@ _**General Notes:**_
 	sudo apt-get install -y git tar openjdk-8-jdk pkg-config zip g++ zlib1g-dev unzip python libtool automake cmake curl wget build-essential realpath ninja-build clang-format-5.0  
 	```  
 	
-	* Build GCC 6.3.0:  
-
-	```bash
-	cd /<source_root>/
-	wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.3.0/gcc-6.3.0.tar.gz  
-	tar -xvzf gcc-6.3.0.tar.gz  
-	cd gcc-6.3.0/  
-	./contrib/download_prerequisites  
-	cd /<source_root>/  
-	mkdir gcc_build  
-	cd gcc_build/  
-	../gcc-6.3.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib  
-	make  
-	sudo make install  
-	export PATH=/opt/gcc/bin:$PATH  
-	sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
-	export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
-	export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include
-	sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.22 /usr/lib/s390x-linux-gnu/libstdc++.so.6
-	export LD_LIBRARY_PATH='/opt/gcc/$LIB'
-	```	
+    * Build GCC 6.3.0:  
+      ```bash
+      cd /<source_root>/
+      wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-6.3.0/gcc-6.3.0.tar.gz  
+      tar -xvzf gcc-6.3.0.tar.gz  
+      cd gcc-6.3.0/  
+      ./contrib/download_prerequisites  
+      cd /<source_root>/  
+      mkdir gcc_build  
+      cd gcc_build/  
+      ../gcc-6.3.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib  
+      make  
+      sudo make install  
+      export PATH=/opt/gcc/bin:$PATH  
+      sudo ln -sf /opt/gcc/bin/gcc /usr/bin/gcc
+      export C_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include  
+      export CPLUS_INCLUDE_PATH=/opt/gcc/lib/gcc/s390x-ibm-linux-gnu/6.3.0/include
+      sudo ln -sf /opt/gcc/lib64/libstdc++.so.6.0.22 /usr/lib/s390x-linux-gnu/libstdc++.so.6
+      export LD_LIBRARY_PATH='/opt/gcc/$LIB'
+      ```	
 	
 * Ubuntu 18.04  
 	```
@@ -96,24 +95,22 @@ _**General Notes:**_
 	sudo ln -sf /usr/bin/gcc /usr/bin/cc		
 	```
 		
-* Install Go - v1.10: 
+* Install Go - v1.10 
     * Ubuntu 18.04
-    ```  
-    sudo apt-get install -y golang-1.10
-    export PATH=/usr/lib/go-1.10/bin:$PATH	
-	```   
+      ```  
+      sudo apt-get install -y golang-1.10
+      export PATH=/usr/lib/go-1.10/bin:$PATH	
+      ```   
 	
-    * (RHEL, SLES and Ubuntu 16.04)
-    ```  
-	cd /<source_root>/
-	wget https://storage.googleapis.com/golang/go1.10.1.linux-s390x.tar.gz
-	tar -xzf go1.10.1.linux-s390x.tar.gz
-	export PATH=/<source_root>/go/bin:$PATH
-	export GOROOT=/<source_root>/go
-	cd /usr/bin
-	sudo ln gcc s390x-linux-gnu-gcc
-	go version
-	```   
+    * RHEL, SLES and Ubuntu 16.04
+      ```  
+      cd /<source_root>/
+      wget https://storage.googleapis.com/golang/go1.10.1.linux-s390x.tar.gz
+      tar -xzf go1.10.1.linux-s390x.tar.gz
+      export PATH=/<source_root>/go/bin:$PATH
+      export GOROOT=/<source_root>/go
+      go version
+      ```   
 	
 ## Step 2: Build dependencies
 #### 2.1)  Build Bazel version 0.15.2
@@ -252,10 +249,10 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
 
 * In DEBUG mode
 	* On Ubuntu and RHEL  
-    ```bash
-    cd /<source_root>/proxy
-    make build
-    ```
+      ```bash
+      cd /<source_root>/proxy
+      make build
+      ```
 
 	* On SLES 12 SP3 
 	
@@ -316,11 +313,11 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
 
        _**Note:** While building Istio Proxy, if build fails with an error `java.lang.OutOfMemoryError: Java heap space`, add below options in `/<source_root>/proxy/Makefile`:_  
 
-  ```diff
-  build:
-  -       @bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) //...
-  +       @bazel $(BAZEL_STARTUP_ARGS) --host_jvm_args="-Xms512m" --host_jvm_args="-Xmx2g"  build $(BAZEL_BUILD_ARGS) //...
-  ```  	
+      ```diff
+      build:
+      -       @bazel $(BAZEL_STARTUP_ARGS) build $(BAZEL_BUILD_ARGS) //...
+      +       @bazel $(BAZEL_STARTUP_ARGS) --host_jvm_args="-Xms512m" --host_jvm_args="-Xmx2g"  build $(BAZEL_BUILD_ARGS) //...
+      ```  	
 
 ## Step 4:  Execute Test Suite (Optional)
 
