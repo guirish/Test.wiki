@@ -36,7 +36,7 @@ export SOURCE_ROOT=/<source_root>/
     go version
     ```
 		   
-* Install AdoptOpenJDK
+* Install AdoptOpenJDK11
     ```  
     cd $SOURCE_ROOT
     wget https://github.com/AdoptOpenJDK/openjdk11-binaries/releases/download/jdk-11.0.3%2B7/OpenJDK11U-jdk_s390x_linux_hotspot_11.0.3_7.tar.gz
@@ -140,8 +140,9 @@ export SOURCE_ROOT=/<source_root>/
     bazel version
     ```  
 
-    _**Note:** While building Bazel, if build fails with an error `java.lang.OutOfMemoryError: Java heap space `, create a patch file `patch_compile.diff` with the following contents:_  
+    _**Note:** While building Bazel, if build fails with an error java.lang.OutOfMemoryError: Java heap space, apply below patch and rebuild Bazel._  
 
+  * Create a patch file `patch_compile.diff` with the following contents:
     ```diff
     --- scripts/bootstrap/compile.sh.oldfile        2019-06-26 13:07:57.628501655 +0000
     +++ scripts/bootstrap/compile.sh        2019-06-26 13:08:41.778491674 +0000
@@ -154,10 +155,20 @@ export SOURCE_ROOT=/<source_root>/
            -d "${output}/classes" -source "$JAVA_VERSION" -target "$JAVA_VERSION" \
            -encoding UTF-8 ${BAZEL_JAVAC_OPTS} "@${paramfile}"
     ```
-    Apply patch using command mention below:
+
+  * Apply patch using command mention below:
     ```
+    cd $SOURCE_ROOT/bazel
     patch scripts/bootstrap/compile.sh < patch_compile.diff
-    ```  
+    ``` 
+
+  * Rebuild:
+    ```
+    cd $SOURCE_ROOT/bazel
+    env EXTRA_BAZEL_ARGS="--host_javabase=@local_jdk//:jdk" bash ./compile.sh
+    export PATH=$PATH:$SOURCE_ROOT/bazel/output/
+    bazel version
+    ``` 
 
 
 #### 2.2) Download Envoy  
@@ -561,7 +572,7 @@ Proxy binaries should be built in both `debug` and `release` mode. Once the buil
     make test
     ```
 
-_**Note:** One test case ( `//test/integration:mixer_fault_test` ) is failing on both x86 and s390x ._
+_**Note:** test case `//test/integration:mixer_fault_test` is failing on both x86 and s390x ._
 
 ## References:
    https://github.com/istio/proxy 
